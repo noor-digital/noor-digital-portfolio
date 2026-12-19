@@ -22,7 +22,7 @@ Le portfolio conserve une direction artistique inspirée du manga, associée à 
 | À propos | Profil, parcours, compétences, valeurs et principes |
 | Projets | Réalisations, technologies, liens vers le code et les démos |
 | Services | Prestations, livrables, méthode et questions fréquentes |
-| Contact | Coordonnées et formulaire de contact avec envoi direct via Formspree et solution de secours par e-mail |
+| Contact | Coordonnées et formulaire qui prépare un e-mail |
 
 ## Projets présentés
 
@@ -68,19 +68,10 @@ Les prestations, livrables et étapes de travail sont décrits dans le portfolio
 
 ## Formulaire de contact
 
-Le site est hébergé comme un site statique. L’envoi direct des demandes est assuré par un service de formulaires externe, sans backend à maintenir. Le formulaire utilise l’endpoint configuré dans `VITE_FORM_ENDPOINT` (Formspree recommandé). La soumission est envoyée en AJAX et le message de confirmation n’apparaît que lorsque le service confirme la réception.
+Le site est hébergé comme un site statique. Le formulaire prépare un message et ouvre le logiciel de messagerie du visiteur avec un lien `mailto:`. **Il n’envoie pas le message depuis le site et n’affiche pas de faux succès.** Si aucune messagerie ne s’ouvre, le contenu préparé reste affiché et peut être copié.
 
-Si l’endpoint n’est pas configuré ou si l’envoi échoue, le formulaire ne prétend pas que le message a été envoyé : il propose d’ouvrir le logiciel de messagerie du visiteur avec le message prérempli, ou de copier le contenu.
+Les coordonnées saisies sont destinées à permettre une réponse à la demande. Le visiteur choisit lui-même d’ouvrir et d’envoyer le message depuis sa messagerie.
 
-### Configuration
-
-- **Développement local :** créer un fichier `.env.local` à la racine et y définir `VITE_FORM_ENDPOINT=https://formspree.io/f/IDENTIFIANT_DU_FORMULAIRE`.
-- **GitHub Pages :** le workflow `deploy.yml` transmet automatiquement les variables du dépôt `VITE_FORM_ENDPOINT` et, uniquement si nécessaire pour Web3Forms, `VITE_FORM_ACCESS_KEY` à l’étape de build. Les variables doivent être configurées dans *Settings → Secrets and variables → Actions → Variables*.
-- **Web3Forms :** utiliser `https://api.web3forms.com/submit` et renseigner aussi `VITE_FORM_ACCESS_KEY` avec la clé publique fournie par le service.
-
-Ces variables sont intégrées au JavaScript public du site : elles ne doivent jamais contenir un mot de passe ni une clé privée. L’endpoint Formspree est une URL publique de formulaire.
-
-Les coordonnées saisies servent à répondre à la demande. En l’absence d’envoi direct confirmé, le visiteur conserve la possibilité d’envoyer lui-même son message depuis sa messagerie.
 ## Installation locale
 
 **Prérequis :** Node.js 20.19 ou plus récent et npm.
