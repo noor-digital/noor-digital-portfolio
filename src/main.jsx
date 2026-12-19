@@ -37,6 +37,7 @@ import './styles/contact.css';
 import './styles/tech.css';
 import './styles/compact.css';
 import './styles/islamic.css';
+import './styles/premium.css';
 
 import App from './App.jsx';
 
