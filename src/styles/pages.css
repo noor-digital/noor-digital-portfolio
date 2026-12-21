@@ -38,11 +38,11 @@
 }
 
 .hero__cols span {
-  border-left: 1px solid rgba(236, 230, 218, 0.04);
+  border-left: 1px solid rgba(247, 247, 245, 0.04);
 }
 
 .hero__cols span:nth-child(4) {
-  border-right: 1px solid rgba(236, 230, 218, 0.04);
+  border-right: 1px solid rgba(247, 247, 245, 0.04);
 }
 
 .hero__cols span:nth-child(n + 5) {
@@ -57,7 +57,7 @@
     border-right: 0;
   }
   .hero__cols span:nth-child(12) {
-    border-right: 1px solid rgba(236, 230, 218, 0.04);
+    border-right: 1px solid rgba(247, 247, 245, 0.04);
   }
 }
 
@@ -110,7 +110,7 @@
    tombe à la verticale exacte de l’espace entre « La » et « lumière ». Le rayon passe dans cet axe. */
 .hero {
   --hero-gap: clamp(36px, 8vh, 88px);
-  /* Mesuré dans Chromium (Instrument Serif) : centre de l’espace « La | lumière » = 0,806 em ;
+  /* Mesuré dans Chromium (ancienne police à empattements) : centre de l’espace « La | lumière » = 0,806 em ;
      avec 0,32 em de décalage, l’espace « qui | structure » est centré sur le même axe. */
   --ray-x: 0.806em;
   --line2-pad: 0.32em;

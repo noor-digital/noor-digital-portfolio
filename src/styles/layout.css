@@ -100,28 +100,6 @@
   align-items: center;
 }
 
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-}
-
-.wordmark__mark {
-  width: 28px;
-  height: 28px;
-  flex: none;
-}
-
-.wordmark__text {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  color: var(--ivory);
-  white-space: nowrap;
-}
-
 .nav {
   display: none;
   /* Le dernier lien s’aligne visuellement sur la marge droite de la page. */

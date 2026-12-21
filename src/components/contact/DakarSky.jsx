@@ -73,14 +73,14 @@ export default function DakarSky() {
       <svg className="nh-ct-sky__art" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
         <g className="nh-ct-sky__stars" data-on={!day}>
           {STARS.map((star) => (
-            <circle key={star.key} className="nh-ct-star" cx={star.x} cy={star.y} r={star.r} fill="#D7E0EA" style={{ animationDelay: `${star.delay}s` }} />
+            <circle key={star.key} className="nh-ct-star" cx={star.x} cy={star.y} r={star.r} fill="#D5D5D1" style={{ animationDelay: `${star.delay}s` }} />
           ))}
         </g>
 
         <path
           d={`M${CX - RX} ${HORIZON}A${RX} ${RY} 0 0 1 ${CX + RX} ${HORIZON}`}
           fill="none"
-          stroke="#D7E0EA"
+          stroke="#D5D5D1"
           strokeOpacity="0.28"
           strokeWidth="1.5"
           strokeDasharray="3 8"
@@ -90,30 +90,30 @@ export default function DakarSky() {
         <g className="nh-ct-sky__body" style={{ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)` }}>
           {day ? (
             <>
-              <circle r="30" fill="#16B8B0" fillOpacity="0.16" />
-              <circle r="15" fill="#16B8B0" fillOpacity="0.3" />
-              <circle r="8" fill="#F1F5F9" />
+              <circle r="30" fill="#F5B900" fillOpacity="0.16" />
+              <circle r="15" fill="#F5B900" fillOpacity="0.3" />
+              <circle r="8" fill="#F7F7F5" />
             </>
           ) : (
             <>
-              <circle r="26" fill="#D7E0EA" fillOpacity="0.12" />
-              <circle r="10" fill="#D7E0EA" />
-              <circle cx="5" cy="-3" r="9" fill="#0b1628" />
+              <circle r="26" fill="#D5D5D1" fillOpacity="0.12" />
+              <circle r="10" fill="#D5D5D1" />
+              <circle cx="5" cy="-3" r="9" fill="#171719" />
             </>
           )}
         </g>
 
         {/* Silhouette de la ville et signal */}
-        <g fill="#0a1830">
+        <g fill="#1c1c1e">
           {CITY.map((b) => (
             <rect key={b.x} x={b.x} y={HORIZON - b.h} width={b.w} height={b.h + H - HORIZON} />
           ))}
         </g>
-        <rect x="0" y={HORIZON + 14} width={W} height={H - HORIZON} fill="#08142a" />
+        <rect x="0" y={HORIZON + 14} width={W} height={H - HORIZON} fill="#18181a" />
         <g className="nh-ct-sky__ping">
           <circle className="nh-ct-ring" cx={CX} cy={HORIZON - 4} r="10" />
           <circle className="nh-ct-ring nh-ct-ring--b" cx={CX} cy={HORIZON - 4} r="10" />
-          <circle cx={CX} cy={HORIZON - 4} r="4" fill="#16B8B0" />
+          <circle cx={CX} cy={HORIZON - 4} r="4" fill="#F5B900" />
         </g>
       </svg>
 

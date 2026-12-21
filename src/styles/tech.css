@@ -28,7 +28,7 @@
 }
 .nh-tg__chip span { font-size: 0.8rem; opacity: 0.7; }
 .nh-tg__chip:hover { border-color: var(--nh-turq); color: var(--nh-white); }
-.nh-tg__chip[aria-pressed='true'] { background: var(--nh-turq); border-color: var(--nh-turq); color: #04121a; }
+.nh-tg__chip[aria-pressed='true'] { background: var(--nh-turq); border-color: var(--nh-turq); color: #0e0e10; }
 .nh-tg__chip:focus-visible, .nh-tg__tile:focus-visible { outline: 2px solid var(--nh-white); outline-offset: 2px; }
 
 .nh-tg__groups { margin-top: 12px; }

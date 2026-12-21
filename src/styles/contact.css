@@ -26,7 +26,7 @@
   background: var(--nh-ink);
 }
 .nh-ct-sec--navy {
-  background: linear-gradient(180deg, #0f2142 0%, var(--nh-night) 100%);
+  background: linear-gradient(180deg, #28282a 0%, var(--nh-night) 100%);
 }
 /* La section remonte sous la précédente : la diagonale laisse voir le fond d’au-dessus, sans bande vide. */
 .nh-ct-sec--cut {
@@ -125,7 +125,7 @@
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
-  background: linear-gradient(180deg, #060d1b 0%, var(--nh-night) 80%);
+  background: linear-gradient(180deg, #0f0f11 0%, var(--nh-night) 80%);
 }
 .nh-ct-hero__bg {
   position: absolute;
@@ -140,15 +140,15 @@
   width: 80vmax;
   height: 80vmax;
   margin: -40vmax 0 0 -40vmax;
-  background: radial-gradient(closest-side, rgba(22, 184, 176, 0.2), rgba(37, 99, 235, 0.12) 48%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(245, 185, 0, 0.2), rgba(138, 106, 0, 0.12) 48%, transparent 72%);
   will-change: transform;
 }
 .nh-ct-hero__grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(215, 224, 234, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(215, 224, 234, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(213, 213, 209, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(213, 213, 209, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 40% 35%, #000 20%, transparent 75%);
   mask-image: radial-gradient(ellipse 80% 70% at 40% 35%, #000 20%, transparent 75%);
@@ -158,7 +158,7 @@
   left: -10%;
   width: 46vw;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(22, 184, 176, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 185, 0, 0.65), transparent);
   opacity: 0;
   animation: nh-ct-beam 15s linear infinite;
 }
@@ -169,7 +169,7 @@
   top: 52%;
   animation-duration: 20s;
   animation-delay: -8s;
-  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(138, 106, 0, 0.7), transparent);
 }
 .nh-ct-hero__dot {
   position: absolute;
@@ -276,8 +276,8 @@
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--nh-white);
-  border: 1px solid rgba(22, 184, 176, 0.6);
-  background: rgba(22, 184, 176, 0.1);
+  border: 1px solid rgba(245, 185, 0, 0.6);
+  background: rgba(245, 185, 0, 0.1);
 }
 .nh-ct-status__dot {
   position: relative;
@@ -337,7 +337,7 @@
   font: inherit;
   text-align: left;
   color: var(--nh-white);
-  background: rgba(11, 22, 40, 0.82);
+  background: rgba(23, 23, 25, 0.82);
   border: 1px solid var(--nh-line);
   cursor: pointer;
   -webkit-backdrop-filter: blur(6px);
@@ -349,7 +349,7 @@
 .nh-ct-qcard__glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(22, 184, 176, 0.2), transparent 62%);
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(245, 185, 0, 0.2), transparent 62%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -362,8 +362,8 @@
   width: 52px;
   height: 52px;
   color: var(--nh-turq);
-  border: 1px solid rgba(22, 184, 176, 0.5);
-  background: rgba(22, 184, 176, 0.08);
+  border: 1px solid rgba(245, 185, 0, 0.5);
+  background: rgba(245, 185, 0, 0.08);
   transition: transform 0.4s var(--nh-ease);
 }
 .nh-ct-qcard__txt {
@@ -408,7 +408,7 @@
 @media (hover: hover) {
   .nh-ct-qcard:hover {
     transform: translateY(-4px);
-    border-color: rgba(22, 184, 176, 0.75);
+    border-color: rgba(245, 185, 0, 0.75);
   }
   .nh-ct-qcard:hover .nh-ct-qcard__glow {
     opacity: 1;
@@ -441,7 +441,7 @@
   font-weight: 700;
   color: var(--nh-white);
   border: 1px solid var(--nh-line);
-  background: rgba(215, 224, 234, 0.05);
+  background: rgba(213, 213, 209, 0.05);
   transition:
     color 0.3s ease,
     border-color 0.3s ease;
@@ -462,7 +462,7 @@
   display: block;
   width: 22px;
   height: 34px;
-  border: 2px solid rgba(215, 224, 234, 0.6);
+  border: 2px solid rgba(213, 213, 209, 0.6);
   border-radius: 12px;
 }
 .nh-ct-cue__mouse i {
@@ -583,8 +583,8 @@
 
 .nh-ct-formcard {
   padding: clamp(18px, 2.4vw, 28px);
-  background: linear-gradient(165deg, rgba(21, 48, 90, 0.7), rgba(15, 33, 66, 0.7));
-  box-shadow: inset 0 0 0 1px rgba(215, 224, 234, 0.18);
+  background: linear-gradient(165deg, rgba(54, 54, 56, 0.7), rgba(40, 40, 42, 0.7));
+  box-shadow: inset 0 0 0 1px rgba(213, 213, 209, 0.18);
   clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
 }
 .nh-ct-wizard__kicker {
@@ -684,8 +684,8 @@
   font-weight: 700;
   line-height: 1.35;
   color: var(--nh-white);
-  background: rgba(5, 11, 22, 0.45);
-  border: 1px solid rgba(215, 224, 234, 0.28);
+  background: rgba(15, 15, 17, 0.45);
+  border: 1px solid rgba(213, 213, 209, 0.28);
   transition:
     border-color 0.25s ease,
     background-color 0.25s ease,
@@ -698,7 +698,7 @@
   width: 24px;
   height: 24px;
   color: transparent;
-  border: 1px solid rgba(215, 224, 234, 0.5);
+  border: 1px solid rgba(213, 213, 209, 0.5);
   transition:
     background-color 0.25s ease,
     color 0.25s ease,
@@ -706,7 +706,7 @@
 }
 .nh-ct-choice input:checked + .nh-ct-choice__box {
   border-color: var(--nh-turq);
-  background: rgba(22, 184, 176, 0.12);
+  background: rgba(245, 185, 0, 0.12);
 }
 .nh-ct-choice input:checked + .nh-ct-choice__box .nh-ct-choice__tick {
   color: var(--nh-ink);
@@ -720,7 +720,7 @@
 }
 @media (hover: hover) {
   .nh-ct-choice:hover .nh-ct-choice__box {
-    border-color: rgba(22, 184, 176, 0.7);
+    border-color: rgba(245, 185, 0, 0.7);
     transform: translateY(-2px);
   }
 }
@@ -744,7 +744,7 @@
   content: '';
   width: 6px;
   height: 14px;
-  background: rgba(215, 224, 234, 0.45);
+  background: rgba(213, 213, 209, 0.45);
   transform: skewX(-18deg);
   transition: background-color 0.25s ease;
 }
@@ -760,8 +760,8 @@
   font: inherit;
   font-size: 1rem;
   color: var(--nh-white);
-  background: rgba(5, 11, 22, 0.6);
-  border: 1px solid rgba(215, 224, 234, 0.32);
+  background: rgba(15, 15, 17, 0.6);
+  border: 1px solid rgba(213, 213, 209, 0.32);
   border-radius: 0;
   transition:
     border-color 0.25s ease,
@@ -775,13 +775,13 @@
 }
 .nh-ct-field input::placeholder,
 .nh-ct-field textarea::placeholder {
-  color: #8fa3bb;
+  color: #a4a4a6;
 }
 .nh-ct-field input:focus,
 .nh-ct-field textarea:focus {
   outline: none;
   border-color: var(--nh-turq);
-  box-shadow: 0 0 0 3px rgba(22, 184, 176, 0.28);
+  box-shadow: 0 0 0 3px rgba(245, 185, 0, 0.28);
 }
 .nh-ct-field input:focus-visible,
 .nh-ct-field textarea:focus-visible {
@@ -866,8 +866,8 @@
   font-size: 0.9375rem;
   font-weight: 700;
   color: var(--nh-white);
-  background: rgba(215, 224, 234, 0.06);
-  border: 1px dashed rgba(215, 224, 234, 0.4);
+  background: rgba(213, 213, 209, 0.06);
+  border: 1px dashed rgba(213, 213, 209, 0.4);
   cursor: pointer;
   transition:
     color 0.25s ease,
@@ -890,8 +890,8 @@
   align-items: center;
   min-height: 44px;
   padding: 0 16px;
-  background: rgba(5, 11, 22, 0.45);
-  border: 1px solid rgba(215, 224, 234, 0.3);
+  background: rgba(15, 15, 17, 0.45);
+  border: 1px solid rgba(213, 213, 209, 0.3);
   transition:
     color 0.25s ease,
     border-color 0.25s ease,
@@ -922,7 +922,7 @@
 .nh-ct-recap {
   margin-top: 4px;
   padding: 10px 14px;
-  background: rgba(5, 11, 22, 0.5);
+  background: rgba(15, 15, 17, 0.5);
   border-left: 2px solid var(--nh-turq);
 }
 .nh-ct-recap__title {
@@ -948,7 +948,7 @@
 }
 .nh-ct-fallback .nh-ct-recap__body {
   padding: 14px 16px;
-  background: rgba(5, 11, 22, 0.5);
+  background: rgba(15, 15, 17, 0.5);
   border-left: 2px solid var(--nh-turq);
 }
 .nh-ct-fallback__title {
@@ -1064,15 +1064,15 @@
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   overflow: hidden;
-  background: rgba(8, 20, 42, 0.8);
-  box-shadow: inset 0 0 0 1px rgba(215, 224, 234, 0.18);
+  background: rgba(24, 24, 26, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(213, 213, 209, 0.18);
   clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
 }
 .nh-ct-where__glow {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(22, 184, 176, 0.12), transparent 62%);
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(245, 185, 0, 0.12), transparent 62%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -1106,19 +1106,19 @@
   opacity: 1;
 }
 .nh-ct-sky__layer--night {
-  background: linear-gradient(180deg, #050b16 0%, #0b1628 70%, #0e2040 100%);
+  background: linear-gradient(180deg, #0f0f11 0%, #171719 70%, #262628 100%);
 }
 .nh-ct-sky__layer--dawn {
-  background: linear-gradient(180deg, #0b1628 0%, #1b3a6b 55%, #2a7f8f 100%);
+  background: linear-gradient(180deg, #171719 0%, #424244 55%, #c29416 100%);
 }
 .nh-ct-sky__layer--morning {
-  background: linear-gradient(180deg, #123a73 0%, #1f6aa8 60%, #35a6b5 100%);
+  background: linear-gradient(180deg, #424244 0%, #626264 60%, #e6b223 100%);
 }
 .nh-ct-sky__layer--afternoon {
-  background: linear-gradient(180deg, #0f3366 0%, #1a56a0 62%, #2c8fb0 100%);
+  background: linear-gradient(180deg, #3a3a3c 0%, #5c5c5e 62%, #e4ad17 100%);
 }
 .nh-ct-sky__layer--evening {
-  background: linear-gradient(180deg, #0b1628 0%, #3a3568 52%, #c97b5a 100%);
+  background: linear-gradient(180deg, #171719 0%, #4e4e50 52%, #c97b5a 100%);
 }
 .nh-ct-sky__art {
   position: absolute;
@@ -1138,7 +1138,7 @@
 }
 .nh-ct-ring {
   fill: none;
-  stroke: #16b8b0;
+  stroke: #f5b900;
   stroke-width: 2;
   transform-box: fill-box;
   transform-origin: center;
@@ -1162,7 +1162,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--nh-white);
-  text-shadow: 0 1px 8px rgba(5, 11, 22, 0.6);
+  text-shadow: 0 1px 8px rgba(15, 15, 17, 0.6);
 }
 .nh-ct-sky__clock {
   display: flex;
@@ -1176,7 +1176,7 @@
   line-height: 0.95;
   font-variant-numeric: tabular-nums;
   color: var(--nh-white);
-  text-shadow: 0 2px 18px rgba(5, 11, 22, 0.55);
+  text-shadow: 0 2px 18px rgba(15, 15, 17, 0.55);
 }
 .nh-ct-sky__colon {
   margin-inline: 0.04em;
@@ -1222,7 +1222,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(22, 184, 176, 0.14), transparent 70%);
+  background: linear-gradient(90deg, rgba(245, 185, 0, 0.14), transparent 70%);
   opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
@@ -1247,8 +1247,8 @@
   width: 48px;
   height: 48px;
   color: var(--nh-turq);
-  border: 1px solid rgba(22, 184, 176, 0.5);
-  background: rgba(22, 184, 176, 0.08);
+  border: 1px solid rgba(245, 185, 0, 0.5);
+  background: rgba(245, 185, 0, 0.08);
   transition: transform 0.4s var(--nh-ease);
 }
 .nh-ct-row3__body {
@@ -1289,7 +1289,7 @@
   font-size: 0.8125rem;
   font-weight: 700;
   color: var(--nh-turq);
-  border: 1px solid rgba(22, 184, 176, 0.5);
+  border: 1px solid rgba(245, 185, 0, 0.5);
 }
 @media (max-width: 899px) {
   .nh-ct-where__panel {
@@ -1383,7 +1383,7 @@
   margin: 0;
   padding: 24px;
   border: 1px solid var(--nh-line);
-  background: rgba(19, 43, 79, 0.3);
+  background: rgba(39, 39, 43, 0.3);
 }
 .nh-ct-proof blockquote {
   margin: 0 0 16px;

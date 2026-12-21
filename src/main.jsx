@@ -3,11 +3,6 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
 // Polices auto-hébergées (Fontsource) : aucune requête vers Google Fonts.
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
-import '@fontsource/hanken-grotesk/latin-400.css';
-import '@fontsource/hanken-grotesk/latin-500.css';
-import '@fontsource/hanken-grotesk/latin-600.css';
 // Accueil (manga cinématique) : Archivo (axes graisse + largeur, pour les titres condensés)
 // et Zen Kaku Gothic New (texte courant, gothique net d’inspiration japonaise).
 import '@fontsource-variable/archivo/wdth.css';
@@ -38,6 +33,7 @@ import './styles/tech.css';
 import './styles/compact.css';
 import './styles/islamic.css';
 import './styles/premium.css';
+import './styles/brand.css';
 
 import App from './App.jsx';
 

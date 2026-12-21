@@ -47,12 +47,12 @@ function DakarSun() {
   return (
     <div className="nh-ct-sun">
       <svg viewBox="0 0 200 76" aria-hidden="true" focusable="false">
-        <path d="M20 64A80 52 0 0 1 180 64" fill="none" stroke="#D7E0EA" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="3 7" />
-        <path d="M8 64H192" stroke="#D7E0EA" strokeOpacity="0.6" strokeWidth="2" />
+        <path d="M20 64A80 52 0 0 1 180 64" fill="none" stroke="#D5D5D1" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="3 7" />
+        <path d="M8 64H192" stroke="#D5D5D1" strokeOpacity="0.6" strokeWidth="2" />
         {day ? (
-          <rect x={x - 7} y={y - 7} width="14" height="14" fill="#16B8B0" transform={`rotate(45 ${x} ${y})`} />
+          <rect x={x - 7} y={y - 7} width="14" height="14" fill="#F5B900" transform={`rotate(45 ${x} ${y})`} />
         ) : (
-          <rect x="93" y="70" width="14" height="14" fill="#D7E0EA" fillOpacity="0.55" transform="rotate(45 100 77)" />
+          <rect x="93" y="70" width="14" height="14" fill="#D5D5D1" fillOpacity="0.55" transform="rotate(45 100 77)" />
         )}
       </svg>
       <p>

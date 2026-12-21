@@ -150,10 +150,6 @@ export default function HomeFooter() {
           </Reveal>
         </div>
 
-        {/* Signature graphique : le nom, dessiné au trait, comme sur le titre de l’accueil. */}
-        <p className="nh-footer__mark" aria-hidden="true">
-          {site.name}
-        </p>
 
         <div className="nh-footer__bottom">
           <p className="nh-footer__copy">© {year} {site.name}. Tous droits réservés.</p>

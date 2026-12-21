@@ -14,9 +14,9 @@ import { useId } from 'react';
 // incliné de -3° autour des pieds ; une fois la rotation appliquée, elle se trouve en (18.8, 71.2)
 // (c’est cette position, et non l’ancienne, qui sert à caler toute la scène).
 
-const INK = '#070E1C';
-const LIGHT = '#16B8B0';
-const SCARF = '#1A3F9C';
+const INK = '#101012';
+const LIGHT = '#F5B900';
+const SCARF = '#5A5A5C';
 
 export const CHARACTER_BOX = { width: 600, height: 720, orb: { x: 18.8, y: 71.2 }, ground: 700 };
 
@@ -79,10 +79,10 @@ export default function Character({ className, orb = true, title, ...rest }) {
             <path d={COAT} />
           </clipPath>
           <g clipPath={`url(#${clip})`}>
-            <path d="M184 130 L262 130 L236 580 L140 580 Z" fill="#0F2346" />
-            <path d="M300 130 L370 130 L370 580 L330 580 Z" fill="#040A14" />
-            <path d="M184 300 L342 292 L342 306 L182 314 Z" fill="#12305C" />
-            <g stroke="#F1F5F9" strokeOpacity=".3" strokeWidth="1.4" fill="none">
+            <path d="M184 130 L262 130 L236 580 L140 580 Z" fill="#2A2A2C" />
+            <path d="M300 130 L370 130 L370 580 L330 580 Z" fill="#0B0B0D" />
+            <path d="M184 300 L342 292 L342 306 L182 314 Z" fill="#363638" />
+            <g stroke="#F7F7F5" strokeOpacity=".3" strokeWidth="1.4" fill="none">
               <path d="M232 316 L206 540" />
               <path d="M264 312 L262 560" />
               <path d="M298 308 L322 540" />
@@ -122,7 +122,7 @@ export default function Character({ className, orb = true, title, ...rest }) {
         {orb && (
           <g transform={`translate(${CHARACTER_BOX.orb.x} ${CHARACTER_BOX.orb.y})`}>
             <g className="ch-orb">
-              <path d="M0 -38 L6 -7 L38 0 L6 7 L0 38 L-6 7 L-38 0 L-6 -7 Z" fill="#F1F5F9" />
+              <path d="M0 -38 L6 -7 L38 0 L6 7 L0 38 L-6 7 L-38 0 L-6 -7 Z" fill="#F7F7F5" />
               <circle r="8" fill="#fff" />
             </g>
           </g>

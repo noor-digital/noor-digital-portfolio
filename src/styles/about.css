@@ -32,7 +32,7 @@
   background: var(--nh-ink);
 }
 .nh-ab-sec--navy {
-  background: linear-gradient(180deg, #0f2142 0%, var(--nh-night) 100%);
+  background: linear-gradient(180deg, #28282a 0%, var(--nh-night) 100%);
 }
 /* La section remonte sous la précédente : la diagonale laisse voir le fond d’au-dessus, sans bande vide. */
 .nh-ab-sec--cut {
@@ -109,8 +109,8 @@
 .nh-ab-card {
   --lift: 0px;
   position: relative;
-  background: linear-gradient(160deg, #15305a 0%, #0f2142 100%);
-  box-shadow: inset 0 0 0 1px rgba(215, 224, 234, 0.16);
+  background: linear-gradient(160deg, #363638 0%, #28282a 100%);
+  box-shadow: inset 0 0 0 1px rgba(213, 213, 209, 0.16);
   clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
   transform: translateY(var(--lift));
   transition: transform 0.35s var(--nh-ease);
@@ -122,7 +122,7 @@
   inset: 0;
   z-index: 2;
   padding: 1px;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(22, 184, 176, 0.95), transparent 65%);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(245, 185, 0, 0.95), transparent 65%);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -139,7 +139,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(22, 184, 176, 0.13), transparent 62%);
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(245, 185, 0, 0.13), transparent 62%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -162,7 +162,7 @@
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
-  background: linear-gradient(180deg, #060d1b 0%, var(--nh-night) 85%);
+  background: linear-gradient(180deg, #0f0f11 0%, var(--nh-night) 85%);
 }
 .nh-ab-hero__bg {
   position: absolute;
@@ -177,15 +177,15 @@
   width: 80vmax;
   height: 80vmax;
   margin: -40vmax 0 0 -40vmax;
-  background: radial-gradient(closest-side, rgba(22, 184, 176, 0.2), rgba(37, 99, 235, 0.12) 48%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(245, 185, 0, 0.2), rgba(138, 106, 0, 0.12) 48%, transparent 72%);
   will-change: transform;
 }
 .nh-ab-hero__grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(215, 224, 234, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(215, 224, 234, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(213, 213, 209, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(213, 213, 209, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 20%, transparent 75%);
   mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 20%, transparent 75%);
@@ -195,7 +195,7 @@
   left: -10%;
   width: 46vw;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(22, 184, 176, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, rgba(245, 185, 0, 0.65), transparent);
   opacity: 0;
   animation: nh-ab-beam 15s linear infinite;
 }
@@ -206,7 +206,7 @@
   top: 66%;
   animation-duration: 20s;
   animation-delay: -8s;
-  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, rgba(138, 106, 0, 0.7), transparent);
 }
 .nh-ab-hero__dot {
   position: absolute;
@@ -313,12 +313,12 @@
   font-size: 0.9375rem;
   font-weight: 700;
   color: var(--nh-white);
-  background: rgba(215, 224, 234, 0.06);
+  background: rgba(213, 213, 209, 0.06);
   border: 1px solid var(--nh-line);
 }
 .nh-ab-badges .nh-ab-badges__live {
-  border-color: rgba(22, 184, 176, 0.6);
-  background: rgba(22, 184, 176, 0.1);
+  border-color: rgba(245, 185, 0, 0.6);
+  background: rgba(245, 185, 0, 0.1);
 }
 .nh-ab-badges .clock {
   display: inline-flex;
@@ -354,7 +354,7 @@
   width: 104%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: repeating-conic-gradient(from 0deg, rgba(22, 184, 176, 0.24) 0 4deg, transparent 4deg 14deg);
+  background: repeating-conic-gradient(from 0deg, rgba(245, 185, 0, 0.24) 0 4deg, transparent 4deg 14deg);
   -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent 78%);
   mask-image: radial-gradient(closest-side, #000 25%, transparent 78%);
   animation: nh-ab-spin 140s linear infinite;
@@ -366,13 +366,13 @@
   width: 90%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #f1f5f9 0%, #d7e0ea 55%, #aab8c9 100%);
-  box-shadow: 0 0 90px 20px rgba(215, 224, 234, 0.22);
+  background: radial-gradient(circle at 38% 34%, #f7f7f5 0%, #d5d5d1 55%, #b8b8ba 100%);
+  box-shadow: 0 0 90px 20px rgba(213, 213, 209, 0.22);
 }
 .nh-ab-moon i {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, rgba(120, 138, 160, 0.35), rgba(120, 138, 160, 0.12));
+  background: radial-gradient(circle at 40% 40%, rgba(139, 139, 141, 0.35), rgba(139, 139, 141, 0.12));
 }
 .nh-ab-moon i:nth-child(1) {
   left: 18%;
@@ -432,7 +432,7 @@
   position: absolute;
   inset: auto -10% 0;
   height: 14%;
-  background: linear-gradient(180deg, transparent, rgba(5, 11, 22, 0.75));
+  background: linear-gradient(180deg, transparent, rgba(15, 15, 17, 0.75));
   pointer-events: none;
 }
 .nh-ab-cue {
@@ -445,7 +445,7 @@
   display: block;
   width: 22px;
   height: 34px;
-  border: 2px solid rgba(215, 224, 234, 0.6);
+  border: 2px solid rgba(213, 213, 209, 0.6);
   border-radius: 12px;
 }
 .nh-ab-cue__mouse i {
@@ -648,7 +648,7 @@
   font-size: clamp(9rem, 30vw, 28rem);
   line-height: 0.8;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(215, 224, 234, 0.12);
+  -webkit-text-stroke: 1px rgba(213, 213, 209, 0.12);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -656,7 +656,7 @@
 .nh-ab-why__glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 60% 70% at 12% 50%, rgba(22, 184, 176, 0.14), transparent 70%);
+  background: radial-gradient(ellipse 60% 70% at 12% 50%, rgba(245, 185, 0, 0.14), transparent 70%);
   pointer-events: none;
 }
 .nh-ab-why__grid {
@@ -667,14 +667,14 @@
 }
 .nh-ab-why__beamwrap {
   position: relative;
-  background: rgba(215, 224, 234, 0.14);
+  background: rgba(213, 213, 209, 0.14);
 }
 .nh-ab-why__beam {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--nh-turq), var(--nh-blue));
+  background: var(--nh-turq);
   transform-origin: top;
-  box-shadow: 0 0 24px 2px rgba(22, 184, 176, 0.5);
+  box-shadow: 0 0 24px 2px rgba(245, 185, 0, 0.5);
 }
 .nh-ab-why__body {
   max-width: 54rem;
@@ -729,9 +729,9 @@
   background: var(--nh-line);
 }
 .nh-ab-tl__beam {
-  background: linear-gradient(180deg, var(--nh-turq), var(--nh-blue));
+  background: var(--nh-turq);
   transform-origin: top;
-  box-shadow: 0 0 16px rgba(22, 184, 176, 0.5);
+  box-shadow: 0 0 16px rgba(245, 185, 0, 0.5);
 }
 .nh-ab-tl__step {
   display: grid;
@@ -748,7 +748,7 @@
   height: 18px;
   margin-top: 28px;
   background: var(--nh-night);
-  border: 2px solid rgba(215, 224, 234, 0.6);
+  border: 2px solid rgba(213, 213, 209, 0.6);
   transform: rotate(45deg);
   transition:
     background-color 0.35s ease,
@@ -758,7 +758,7 @@
 .nh-ab-tl__step.is-lit .nh-ab-tl__node {
   background: var(--nh-turq);
   border-color: var(--nh-turq);
-  box-shadow: 0 0 18px 2px rgba(22, 184, 176, 0.6);
+  box-shadow: 0 0 18px 2px rgba(245, 185, 0, 0.6);
 }
 .nh-ab-tl__cardwrap {
   grid-row: 1;
@@ -775,7 +775,7 @@
   padding: clamp(18px, 2.2vw, 28px);
 }
 .nh-ab-tl__step.is-lit .nh-ab-tl__card {
-  box-shadow: inset 0 0 0 1px rgba(22, 184, 176, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(245, 185, 0, 0.7);
 }
 .nh-ab-tl__label {
   margin: 0 0 6px;
@@ -890,7 +890,7 @@
   font-size: clamp(3.6rem, 6vw, 5rem);
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(215, 224, 234, 0.32);
+  -webkit-text-stroke: 1.5px rgba(213, 213, 209, 0.32);
 }
 .nh-ab-principle__icon {
   position: relative;
@@ -901,8 +901,8 @@
   height: 64px;
   margin-bottom: 20px;
   color: var(--nh-turq);
-  border: 1px solid rgba(22, 184, 176, 0.5);
-  background: rgba(22, 184, 176, 0.08);
+  border: 1px solid rgba(245, 185, 0, 0.5);
+  background: rgba(245, 185, 0, 0.08);
 }
 .nh-ab-pico {
   width: 40px;
@@ -1010,8 +1010,8 @@
   width: 44px;
   height: 44px;
   color: var(--nh-turq);
-  border: 1px solid rgba(22, 184, 176, 0.5);
-  background: rgba(22, 184, 176, 0.08);
+  border: 1px solid rgba(245, 185, 0, 0.5);
+  background: rgba(245, 185, 0, 0.08);
 }
 .nh-ab-start__num {
   flex: none;
@@ -1071,8 +1071,8 @@
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--nh-white);
-  background: rgba(5, 11, 22, 0.94);
-  border: 1px solid rgba(215, 224, 234, 0.3);
+  background: rgba(15, 15, 17, 0.94);
+  border: 1px solid rgba(213, 213, 209, 0.3);
   pointer-events: auto;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);

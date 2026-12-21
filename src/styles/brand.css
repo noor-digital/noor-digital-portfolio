@@ -1,0 +1,84 @@
+/* ─────────────────────────────────────────────────────────────
+   Marque NOOR DIGITAL — logo officiel (emblème RAYON).
+   Règles du guide d’identité : proportions conservées (la largeur découle de la hauteur),
+   aucune déformation, aucun effet, zone de respiration autour du logo, fond adapté.
+   Le logo « sombre » repose toujours sur #171719 (le croissant est découpé par un disque de cette couleur).
+   ───────────────────────────────────────────────────────────── */
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px; /* zone interactive minimale */
+  padding: 4px 6px; /* zone de respiration */
+  margin-left: -6px; /* l’emblème reste aligné sur la gouttière de la page */
+  background: var(--brand-black);
+  border-radius: 2px;
+}
+.brand-logo__img {
+  display: block;
+  width: auto;
+  height: 34px;
+  aspect-ratio: 495 / 134;
+}
+@media (min-width: 900px) {
+  .brand-logo__img {
+    height: 42px;
+  }
+}
+
+/* Emblème seul : pastille #171719, comme les icônes officielles du kit. */
+.brand-mark {
+  display: block;
+  flex: none;
+  background: var(--brand-black);
+  border-radius: 22%;
+  padding: 6%;
+  aspect-ratio: 1;
+}
+.nh-ab-profile__mark {
+  width: 52px;
+  height: 52px;
+}
+.nh-ab-sheet__mark {
+  width: 56px;
+  height: 56px;
+}
+
+/* Pied de page : le logo a plus d’espace que dans l’en-tête. */
+.nh-footer__identity .brand-logo__img,
+.footer__brand .brand-logo__img {
+  height: 48px;
+}
+@media (min-width: 900px) {
+  .nh-footer__identity .brand-logo__img,
+  .footer__brand .brand-logo__img {
+    height: 60px;
+  }
+}
+
+/* Menu plein écran. */
+.nh-menu .brand-logo__img,
+.mobile-menu .brand-logo__img {
+  height: 38px;
+}
+
+/* Page introuvable : même langage typographique que les autres pages. */
+.notfound .mono,
+.notfound .lead {
+  font-family: var(--nh-text);
+}
+.notfound .page-title {
+  font-family: var(--nh-display);
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 62%;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.9;
+  font-size: clamp(3.25rem, 11vw, 8rem);
+  color: var(--nh-white);
+}
+.notfound .mono--accent {
+  color: var(--nh-turq);
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220">
+    <rect width="900" height="220" rx="20" fill="#F7F7F5"/>
+    <g transform="translate(30,40) scale(1.0)">
+        <circle cx="70" cy="70" r="58" fill="#171719"/>
+        <circle cx="58" cy="58" r="54" fill="#F7F7F5"/>
+        <path d="M70 12 A58 58 0 0 0 18 91 L70 12 Z" fill="#F5B900"/>
+        </g>
+    <rect x="185" y="48" width="2" height="124" fill="#171719" opacity=".75"/>
+    <text x="230" y="125" font-family="DejaVu Sans, Arial, sans-serif" font-size="91" font-weight="700" letter-spacing="1" fill="#171719">NOOR</text>
+    <text x="236" y="177" font-family="DejaVu Sans, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="17" fill="#F5B900">DIGITAL</text></svg>

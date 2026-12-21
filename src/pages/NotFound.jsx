@@ -1,18 +1,16 @@
 import { notFoundMeta } from '../data/site.js';
 import useDocumentTitle from '../hooks/useDocumentTitle.js';
-import Button from '../components/Button.jsx';
-import Hairline from '../components/Hairline.jsx';
+import Cta from '../components/home/Cta.jsx';
 
 export default function NotFound() {
   useDocumentTitle(notFoundMeta);
 
   return (
-    <div className="notfound surface--0">
+    <div className="nh notfound surface--0">
       <div className="container notfound__inner">
         <p className="mono">
           <span className="mono--accent">404</span> — Erreur
         </p>
-        <Hairline />
         <h1 className="page-title" tabIndex={-1}>
           Page
           <br />
@@ -20,7 +18,7 @@ export default function NotFound() {
         </h1>
         <p className="lead">L’adresse demandée n’existe pas ou a été déplacée.</p>
         <div>
-          <Button to="/">Retour à l’accueil</Button>
+          <Cta to="/">Retour à l’accueil</Cta>
         </div>
       </div>
     </div>

@@ -4,19 +4,25 @@
    ───────────────────────────────────────────────────────────── */
 
 :root {
-  /* Palette */
-  /* Les quatre charbons sont des SURFACES (voir « Surfaces » dans layout.css) :
+  /* Palette officielle NOOR DIGITAL (kit d’identité visuelle, guide §2) :
+       noir profond #171719 · jaune doré #F5B900 · blanc cassé #F7F7F5.
+     Les autres valeurs sont des neutres DÉRIVÉS du noir officiel (surfaces, filets, textes secondaires) :
+     aucune teinte nouvelle. L’or reste un accent : actions, repères, états actifs.
+     Les quatre charbons sont des SURFACES (voir « Surfaces » dans layout.css) :
      0 profond (hero, footer, menu) · 1 surface (sections) · 2 matière (plaques, blocs) · 3 relief (hover, actif). */
-  --charcoal-0: #0e0f11;
-  --charcoal-1: #141518;
-  --charcoal-2: #1b1c20;
-  --charcoal-3: #24262b;
-  --ivory: #ece6da; /* texte principal */
-  --stone: #b5b0a5; /* texte secondaire */
-  --mist: #8a867d; /* métadonnées */
-  --amber: #e9b44c; /* lumière — unique accent */
-  --hair: rgba(236, 230, 218, 0.1); /* filet discret */
-  --hair-strong: rgba(236, 230, 218, 0.22); /* filet renforcé */
+  --brand-black: #171719;
+  --brand-gold: #f5b900;
+  --brand-ivory: #f7f7f5;
+  --charcoal-0: #171719;
+  --charcoal-1: #1d1d20;
+  --charcoal-2: #242427;
+  --charcoal-3: #2d2d31;
+  --ivory: #f7f7f5; /* texte principal */
+  --stone: #bdbdb9; /* texte secondaire */
+  --mist: #8d8d8a; /* métadonnées */
+  --amber: #f5b900; /* lumière — unique accent (jaune doré officiel) */
+  --hair: rgba(247, 247, 245, 0.1); /* filet discret */
+  --hair-strong: rgba(247, 247, 245, 0.22); /* filet renforcé */
 
   /* Surface courante : chaque section la redéfinit (classes .surface--0 à .surface--3).
      Les éléments posés dessus (repères, survols) s’y adaptent sans connaître leur contexte. */
@@ -24,11 +30,11 @@
   --surface-up: var(--charcoal-1);
 
   /* Texte posé sur l’ambre */
-  --on-amber: #0e0f11;
+  --on-amber: #171719;
 
   /* Typographie */
-  --font-serif: 'Instrument Serif', 'Iowan Old Style', 'Times New Roman', serif;
-  --font-sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif; /* plus de serif : un seul système typographique */
+  --font-sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* Échelle : 1 display · 2 titre de section · 3 titre de projet/service · 4 description · 5 métadonnées */

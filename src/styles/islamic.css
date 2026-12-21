@@ -43,10 +43,10 @@
   height: 1px;
 }
 .isl-rule__line--l {
-  background: linear-gradient(90deg, transparent, rgba(22, 184, 176, 0.7));
+  background: linear-gradient(90deg, transparent, rgba(245, 185, 0, 0.7));
 }
 .isl-rule__line--r {
-  background: linear-gradient(270deg, transparent, rgba(22, 184, 176, 0.7));
+  background: linear-gradient(270deg, transparent, rgba(245, 185, 0, 0.7));
 }
 .isl-rule__star {
   flex: none;
@@ -148,7 +148,7 @@
 }
 .isl-kick-ar {
   padding-left: 12px;
-  border-left: 1px solid rgba(22, 184, 176, 0.45);
+  border-left: 1px solid rgba(245, 185, 0, 0.45);
   font-size: 1.5rem;
   line-height: 1;
   color: var(--nh-turq);

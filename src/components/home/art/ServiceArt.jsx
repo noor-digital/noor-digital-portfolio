@@ -4,9 +4,9 @@ import { EASE } from '../../../lib/motion.js';
 // Une scène dessinée au trait par service. Les traits se dessinent à l’arrivée (une seule fois par
 // sélection) : l’animation montre ce que le service construit, elle ne décore pas.
 
-const INK = '#F1F5F9';
-const TURQ = '#16B8B0';
-const BLUE = '#2563EB';
+const INK = '#F7F7F5';
+const TURQ = '#F5B900';
+const BLUE = '#8A6A00';
 
 function Draw({ d, delay = 0, color = INK, w = 2.4, fill = 'none', dash }) {
   const reduce = useReducedMotion();
@@ -64,7 +64,7 @@ function SitesWeb() {
       <Draw d="M84 244H224V350H84ZM244 244H384V350H244ZM404 244H556V350H404Z" delay={0.7} />
       <Draw d="M104 276H200M104 300H170M264 276H360M264 300H330M424 276H536M424 300H500" delay={0.9} w={2} />
       <Pop delay={1.1}>
-        <path d="M470 292l0 40 11-10 8 18 8-4-8-18 15 0Z" fill={INK} stroke="#0B1628" strokeWidth="2" />
+        <path d="M470 292l0 40 11-10 8 18 8-4-8-18 15 0Z" fill={INK} stroke="#171719" strokeWidth="2" />
         {[84, 102, 120].map((x) => (
           <circle key={x} cx={x} cy="58" r="4.5" fill={INK} />
         ))}

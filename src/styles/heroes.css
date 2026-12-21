@@ -5,7 +5,7 @@
   position: relative;
   overflow: hidden;
   padding: calc(var(--header-h) + clamp(28px, 5vw, 64px)) 0 clamp(64px, 8vw, 104px);
-  background: linear-gradient(180deg, #0b1628 0%, #0e2040 100%);
+  background: linear-gradient(180deg, #171719 0%, #262628 100%);
 }
 /* Fines lignes de vitesse en fond : une par page, orientées différemment. */
 .nh-ab-hero::before {
@@ -16,7 +16,7 @@
   opacity: 0.5;
 }
 .nh-ab-hero::before {
-  background: repeating-linear-gradient(115deg, transparent 0 46px, rgba(215, 224, 234, 0.045) 46px 47px);
+  background: repeating-linear-gradient(115deg, transparent 0 46px, rgba(213, 213, 209, 0.045) 46px 47px);
   mask-image: linear-gradient(90deg, #000, transparent 70%);
 }
 .nh-ab-hero .container {

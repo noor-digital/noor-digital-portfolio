@@ -78,6 +78,15 @@ function withMeta(html, { title, description, url }) {
       `<meta property="og:url" content="${url}" />`,
     ],
     [/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url}" />`],
+    // Image de partage : URL absolue, toujours alignée sur l’adresse de déploiement (GitHub Pages ou Vercel).
+    [
+      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:image" content="${siteUrl}og-image.png" />`,
+    ],
+    [
+      /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:image" content="${siteUrl}og-image.png" />`,
+    ],
   ];
 
   let result = html;
