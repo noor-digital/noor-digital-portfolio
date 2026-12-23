@@ -4,37 +4,35 @@
    ───────────────────────────────────────────────────────────── */
 
 :root {
-  /* Palette officielle NOOR DIGITAL (kit d’identité visuelle, guide §2) :
-       noir profond #171719 · jaune doré #F5B900 · blanc cassé #F7F7F5.
-     Les autres valeurs sont des neutres DÉRIVÉS du noir officiel (surfaces, filets, textes secondaires) :
-     aucune teinte nouvelle. L’or reste un accent : actions, repères, états actifs.
-     Les quatre charbons sont des SURFACES (voir « Surfaces » dans layout.css) :
-     0 profond (hero, footer, menu) · 1 surface (sections) · 2 matière (plaques, blocs) · 3 relief (hover, actif). */
-  --brand-black: #171719;
-  --brand-gold: #f5b900;
-  --brand-ivory: #f7f7f5;
-  --charcoal-0: #171719;
-  --charcoal-1: #1d1d20;
-  --charcoal-2: #242427;
-  --charcoal-3: #2d2d31;
-  --ivory: #f7f7f5; /* texte principal */
-  --stone: #bdbdb9; /* texte secondaire */
-  --mist: #8d8d8a; /* métadonnées */
-  --amber: #f5b900; /* lumière — unique accent (jaune doré officiel) */
-  --hair: rgba(247, 247, 245, 0.1); /* filet discret */
-  --hair-strong: rgba(247, 247, 245, 0.22); /* filet renforcé */
+  /* Palette — kit d’identité officiel NOOR DIGITAL : noir profond #1e1e2f · jaune doré #a5a1c5 · blanc cassé #ffffff.
+     Les gris ci-dessous sont des teintes dérivées du noir profond et du blanc cassé (même famille neutre),
+     pas de nouvelles couleurs de marque. L’or reste un accent : lignes, repères, boutons principaux, focus. */
+  /* Les quatre graphites sont des SURFACES (voir « Surfaces » dans layout.css) :
+     0 profond (hero, footer, menu) · 1 surface (sections) · 2 matière (plaques, blocs) · 3 relief (hover, actif).
+     Le niveau 0 est exactement le noir profond du logo : le symbole seul s’y fond sans halo. */
+  --charcoal-0: #1e1e2f;
+  --charcoal-1: #25243a;
+  --charcoal-2: #2e2e47;
+  --charcoal-3: #393856;
+  --lavender: #cdcade; /* lumière — texte accentué */
+  --ivory: #ffffff; /* texte principal — blanc cassé officiel */
+  --stone: #c5c2da; /* texte secondaire */
+  --mist: #9b97be; /* métadonnées */
+  --violet: #a5a1c5; /* lumière — unique accent — jaune doré officiel */
+  --hair: rgba(255, 255, 255, 0.1); /* filet discret */
+  --hair-strong: rgba(255, 255, 255, 0.22); /* filet renforcé */
 
   /* Surface courante : chaque section la redéfinit (classes .surface--0 à .surface--3).
      Les éléments posés dessus (repères, survols) s’y adaptent sans connaître leur contexte. */
   --surface: var(--charcoal-0);
   --surface-up: var(--charcoal-1);
 
-  /* Texte posé sur l’ambre */
-  --on-amber: #171719;
+  /* Texte posé sur l’or */
+  --on-violet: #1e1e2f;
 
   /* Typographie */
-  --font-serif: 'Archivo Variable', 'Archivo', 'Arial Narrow', sans-serif; /* plus de serif : un seul système typographique */
-  --font-sans: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'NOOR Title', 'Iowan Old Style', 'Times New Roman', serif;
+  --font-sans: 'NOOR Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   /* Échelle : 1 display · 2 titre de section · 3 titre de projet/service · 4 description · 5 métadonnées */

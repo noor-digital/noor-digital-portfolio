@@ -3,13 +3,6 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
 // Polices auto-hébergées (Fontsource) : aucune requête vers Google Fonts.
-// Accueil (manga cinématique) : Archivo (axes graisse + largeur, pour les titres condensés)
-// et Zen Kaku Gothic New (texte courant, gothique net d’inspiration japonaise).
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/archivo/wdth-italic.css';
-import '@fontsource/zen-kaku-gothic-new/latin-400.css';
-import '@fontsource/zen-kaku-gothic-new/latin-500.css';
-import '@fontsource/zen-kaku-gothic-new/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 // Texte arabe (basmala, valeurs, « نور ») : Noto Naskh Arabic pour les textes, Reem Kufi pour les mots-titres.
@@ -17,6 +10,7 @@ import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/noto-naskh-arabic/arabic-400.css';
 import '@fontsource/reem-kufi/arabic-400.css';
 
+import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/reset.css';
 import './styles/base.css';
@@ -33,7 +27,9 @@ import './styles/tech.css';
 import './styles/compact.css';
 import './styles/islamic.css';
 import './styles/premium.css';
-import './styles/brand.css';
+import './styles/contact-hero.css';
+import './styles/home-projects.css';
+import './styles/home-intro.css';
 
 import App from './App.jsx';
 

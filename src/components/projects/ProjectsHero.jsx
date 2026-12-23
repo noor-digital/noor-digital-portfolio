@@ -1,138 +1,157 @@
-import { useRef } from 'react';
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
-import { EASE } from '../../lib/motion.js';
+import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from 'motion/react';
 import { projectsPage } from '../../data/site.js';
 import { projects } from '../../data/projects.js';
-import useMediaQuery from '../../hooks/useMediaQuery.js';
-import ShowReel from './ShowReel.jsx';
+import { withBase } from '../../lib/projectsUtil.js';
+import useFitScale from '../../hooks/useFitScale.js';
+import Cta from '../home/Cta.jsx';
+import ProjectArt from '../home/art/ProjectArt.jsx';
 import StatsStrip from './StatsStrip.jsx';
 import TechMarquee from './TechMarquee.jsx';
 
-// Particules : positions fixes (aucun hasard au rendu), dérive lente en CSS (transform + opacity).
-const PARTICLES = Array.from({ length: 12 }, (_, i) => ({
-  left: (i * 43 + 7) % 100,
-  top: (i * 51 + 11) % 100,
-  size: 2 + (i % 3),
-  dur: 17 + (i % 5) * 4,
-  delay: -(i * 2.5),
-}));
-
-const HIDDEN = { y: '108%', skewX: -9 };
-const SHOWN = { y: '0%', skewX: 0 };
-
-function Line({ children, delay = 0, reduce }) {
-  return (
-    <span className="nh-title__mask">
-      <motion.span
-        className="nh-title__line"
-        initial={reduce ? false : HIDDEN}
-        animate={{ ...SHOWN, transition: { duration: 0.85, delay, ease: EASE } }}
-      >
-        {children}
-      </motion.span>
-    </span>
-  );
-}
-
-// Hero plein écran : H1 géant (« Ce que j’ai / construit. »), phrase honnête dont le nombre vient des données,
-// showreel de projets en profondeur, chiffres réels, technologies en défilement lent. Au défilement, l’ensemble se
-// dézoome et se fond dans la liste (grands écrans).
+// Hero sur un écran : carrousel 3D des projets (automatique, cliquable, glissable au doigt).
 export default function ProjectsHero({ onScrollDown }) {
   const t = projectsPage;
   const reduce = useReducedMotion();
-  const pointerFine = useMediaQuery('(hover: hover) and (pointer: fine) and (min-width: 900px)');
-  const wide = useMediaQuery('(min-width: 960px)');
-  const parallax = pointerFine && !reduce;
-  const exits = wide && !reduce;
+  const { stage, fit, scale } = useFitScale();
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const startX = useRef(null);
+  const total = projects.length;
+  const current = projects[active];
+  const go = (n) => setActive((n + total) % total);
 
-  const ref = useRef(null);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const smx = useSpring(mx, { stiffness: 50, damping: 20, mass: 0.7 });
-  const smy = useSpring(my, { stiffness: 50, damping: 20, mass: 0.7 });
-  const glowX = useTransform(smx, [-0.5, 0.5], [-160, 160]);
-  const glowY = useTransform(smy, [-0.5, 0.5], [-110, 110]);
+  useEffect(() => {
+    if (reduce || paused) return undefined;
+    const timer = setTimeout(() => setActive((n) => (n + 1) % total), 3800);
+    return () => clearTimeout(timer);
+  }, [active, paused, reduce, total]);
 
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const lift = useTransform(scrollYProgress, [0, 1], [0, -48]);
-
-  function onPointerMove(event) {
-    if (!parallax) return;
-    const box = ref.current.getBoundingClientRect();
-    mx.set((event.clientX - box.left) / box.width - 0.5);
-    my.set((event.clientY - box.top) / box.height - 0.5);
-  }
-
-  const appear = (delay) => ({
-    initial: reduce ? false : { opacity: 0, y: 16 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease: EASE },
-  });
+  const move = (e) => {
+    if (e.pointerType !== 'mouse' || reduce) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - box.left;
+    const y = e.clientY - box.top;
+    e.currentTarget.style.setProperty('--mx', `${x}px`);
+    e.currentTarget.style.setProperty('--my', `${y}px`);
+    e.currentTarget.style.setProperty('--tilt', `${(x / box.width - 0.5) * 10}deg`);
+  };
 
   return (
-    <section id="pj-hero" className="nh-pj-hero" ref={ref} aria-label="Projets" onPointerMove={onPointerMove}>
-      <div className="nh-pj-hero__bg" aria-hidden="true">
-        <motion.div className="nh-pj-hero__glow" style={parallax ? { x: glowX, y: glowY } : undefined} />
-        <div className="nh-pj-hero__grid" />
-        <div className="nh-pj-hero__beams">
-          <i />
-          <i />
+    <>
+      <section id="pj-hero" className="cth pjh" aria-label="Projets" onPointerMove={move}>
+        <div className="cth__bg" aria-hidden="true">
+          <div className="cth__aurora" />
+          <div className="pjh__rays" />
+          <div className="cth__spot" />
         </div>
-        {PARTICLES.map((p, i) => (
-          <span
-            className="nh-pj-hero__dot"
-            key={i}
-            style={{ left: `${p.left}%`, top: `${p.top}%`, '--s': `${p.size}px`, '--dur': `${p.dur}s`, '--del': `${p.delay}s` }}
-          />
-        ))}
-        <div className="nh-pj-hero__grain" />
-        <div className="nh-pj-hero__fade" />
-      </div>
 
-      <motion.div className="nh-pj-hero__inner" style={exits ? { scale, opacity: fade, y: lift } : undefined}>
-        <div className="container nh-pj-hero__grid2">
-          <div className="nh-pj-hero__copy">
-            <motion.p className="nh-pj-hero__kicker" {...appear(0)}>
-              <span className="nh-ab-slash" aria-hidden="true" />
-              {t.kicker}
-            </motion.p>
-            <h1 className="nh-title nh-pj-h1">
-              <Line reduce={reduce}>{t.titleLead}</Line>
-              <Line reduce={reduce} delay={0.11}>
-                <span className="nh-pj-h1__accent">{t.titleAccent}</span>
-              </Line>
-            </h1>
-            <motion.p className="nh-pj-hero__sub" {...appear(0.4)}>
-              {projects.length} {t.subAfterCount}
-            </motion.p>
+        <div className="cth__stage" ref={stage}>
+          <div className="cth__fit" ref={fit} style={{ transform: `scale(${scale})` }}>
+            <div className="cth__copy">
+              <p className="cth__status">{t.kicker}</p>
+              <h1 className="cth__title nh-title">
+                <span>{t.titleLead}</span> <span className="cth__word">{t.titleAccent}</span>
+              </h1>
+              <p className="cth__sub">
+                {total} {t.subAfterCount}
+              </p>
+              <div className="cth__actions">
+                <Cta
+                  href="#pj-list"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onScrollDown();
+                  }}
+                >
+                  Voir les projets
+                </Cta>
+                <Cta to="/contact" variant="ghost">
+                  Me contacter
+                </Cta>
+              </div>
+            </div>
+
+            <div
+              className="pjh__show"
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+              onTouchStart={(e) => {
+                startX.current = e.touches[0].clientX;
+              }}
+              onTouchEnd={(e) => {
+                const dx = e.changedTouches[0].clientX - startX.current;
+                if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+              }}
+            >
+              <div className="pjh__deck">
+                {projects.map((p, i) => {
+                  // Position relative au projet actif, en boucle : -2 … 2.
+                  let pos = (i - active + total) % total;
+                  if (pos > total / 2) pos -= total;
+                  return (
+                    <button
+                      key={p.slug}
+                      type="button"
+                      className="pjh__card"
+                      data-on={pos === 0}
+                      style={{ '--p': pos, '--a': Math.abs(pos), zIndex: 10 - Math.abs(pos) }}
+                      onClick={() => go(i)}
+                      aria-label={p.name}
+                      tabIndex={pos === 0 ? -1 : 0}
+                    >
+                      <span className="pjh__bar" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                      <span className="pjh__shot">
+                        {p.image ? (
+                          <img src={withBase(p.image.src)} alt={p.image.alt} />
+                        ) : (
+                          <ProjectArt slug={p.slug} name={p.name} index={i} />
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="pjh__info" key={current.slug}>
+                <div>
+                  <b>{current.name}</b>
+                  <span>{current.tech.slice(0, 3).join(' · ')}</span>
+                </div>
+                {current.demo && (
+                  <a href={current.demo} target="_blank" rel="noopener noreferrer">
+                    Démo ↗
+                  </a>
+                )}
+              </div>
+
+              <div className="pjh__nav">
+                <button type="button" onClick={() => go(active - 1)} aria-label="Projet précédent">
+                  ←
+                </button>
+                {projects.map((p, i) => (
+                  <button key={p.slug} type="button" className="pjh__dot" aria-label={p.name} aria-current={i === active} onClick={() => go(i)}>
+                    <i />
+                  </button>
+                ))}
+                <button type="button" onClick={() => go(active + 1)} aria-label="Projet suivant">
+                  →
+                </button>
+              </div>
+            </div>
           </div>
-
-          <motion.div className="nh-pj-hero__art" initial={reduce ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: 0.3, ease: EASE }}>
-            <ShowReel mx={smx} my={smy} parallax={parallax} />
-          </motion.div>
         </div>
-
-        <a
-          className="nh-pj-cue"
-          href="#pj-list"
-          onClick={(event) => {
-            event.preventDefault();
-            onScrollDown();
-          }}
-        >
-          <span className="visually-hidden">{t.scrollLabel}</span>
-          <span className="nh-pj-cue__mouse" aria-hidden="true">
-            <i />
-          </span>
-        </a>
-
+      </section>
+      <div className="cth-after">
         <TechMarquee />
         <div className="container">
           <StatsStrip />
         </div>
-      </motion.div>
-    </section>
+      </div>
+    </>
   );
 }

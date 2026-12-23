@@ -13,8 +13,8 @@
   position: relative;
   padding-block: clamp(32px, 4.2vw, 56px);
   background:
-    radial-gradient(60% 120% at 85% 0%, rgba(245, 185, 0, 0.18), transparent 60%),
-    linear-gradient(180deg, #262628, var(--nh-ink));
+    radial-gradient(60% 120% at 85% 0%, rgba(165, 161, 197, 0.18), transparent 60%),
+    linear-gradient(180deg, #2a2941, var(--nh-ink));
   border-bottom: 1px solid var(--nh-line);
 }
 .nf-cta::before {
@@ -22,7 +22,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(115deg, transparent 0 46px, rgba(213, 213, 209, 0.04) 46px 47px);
+  background: repeating-linear-gradient(115deg, transparent 0 46px, rgba(231, 229, 238, 0.04) 46px 47px);
   mask-image: linear-gradient(90deg, transparent, #000 70%);
 }
 .nf-cta__in {
@@ -68,22 +68,22 @@
   transition: transform 0.3s var(--nh-ease), background 0.3s, color 0.3s;
 }
 .nf-btn--solid {
-  background: var(--nh-turq);
-  color: #0e0e10;
+  background: var(--nh-violet);
+  color: #171724;
 }
 .nf-btn--solid svg {
   transition: transform 0.3s var(--nh-ease);
 }
 .nf-btn--ghost {
-  background: rgba(247, 247, 245, 0.1);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--nh-white);
-  box-shadow: inset 0 0 0 1px rgba(247, 247, 245, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
 }
 @media (hover: hover) {
   .nf-btn:hover { transform: translateY(-3px); }
   .nf-btn--solid:hover { background: var(--nh-white); }
   .nf-btn--solid:hover svg { transform: translate(3px, -3px); }
-  .nf-btn--ghost:hover { background: rgba(247, 247, 245, 0.2); }
+  .nf-btn--ghost:hover { background: rgba(255, 255, 255, 0.2); }
 }
 .nf-btn:focus-visible,
 .nf-link:focus-visible,
@@ -108,7 +108,7 @@
   max-width: 24rem;
   margin-top: 20px;
   padding-left: 14px;
-  border-left: 2px solid var(--nh-turq);
+  border-left: 2px solid var(--nh-violet);
   font-size: 0.97rem;
   line-height: 1.55;
   color: var(--nh-mist);
@@ -124,7 +124,7 @@
   font: 700 0.85rem/1 var(--nh-text);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--nh-turq);
+  color: var(--lavender);
 }
 .nf-col ul {
   display: grid;
@@ -147,7 +147,7 @@
   font-style: italic;
   font-weight: 800;
   font-size: 0.85rem;
-  color: var(--nh-turq);
+  color: var(--lavender);
   opacity: 0.7;
 }
 .nf-link::after {
@@ -157,7 +157,7 @@
   right: 0;
   bottom: 8px;
   height: 2px;
-  background: var(--nh-turq);
+  background: var(--nh-violet);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s var(--nh-ease);
@@ -217,16 +217,16 @@
   line-height: 0.9;
   letter-spacing: 0.01em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(213, 213, 209, 0.28);
-  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(245, 185, 0, 0.95), transparent 70%) no-repeat,
-    linear-gradient(180deg, rgba(213, 213, 209, 0.1), transparent 85%);
+  -webkit-text-stroke: 1.5px rgba(231, 229, 238, 0.28);
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(165, 161, 197, 0.95), transparent 70%) no-repeat,
+    linear-gradient(180deg, rgba(231, 229, 238, 0.1), transparent 85%);
   -webkit-background-clip: text;
   background-clip: text;
   transition: -webkit-text-stroke-color 0.4s;
 }
 @media (hover: hover) {
   .nf-mark { --mx: -400px; --my: -400px; }
-  .nf-mark:hover { -webkit-text-stroke-color: rgba(245, 185, 0, 0.7); }
+  .nf-mark:hover { -webkit-text-stroke-color: rgba(165, 161, 197, 0.7); }
 }
 
 /* ── Barre du bas ─────────────────────────────────────────── */
@@ -250,17 +250,17 @@
   cursor: pointer;
   transition: transform 0.3s var(--nh-ease), color 0.3s;
 }
-.nf-top__track { fill: none; stroke: rgba(213, 213, 209, 0.2); stroke-width: 2; }
+.nf-top__track { fill: none; stroke: rgba(231, 229, 238, 0.2); stroke-width: 2; }
 .nf-top__ring {
   fill: none;
-  stroke: var(--nh-turq);
+  stroke: var(--nh-violet);
   stroke-width: 2.5;
   stroke-linecap: round;
   transform: rotate(-90deg);
   transform-origin: 50% 50%;
 }
 @media (hover: hover) {
-  .nf-top:hover { transform: translateY(-4px); color: var(--nh-turq); }
+  .nf-top:hover { transform: translateY(-4px); color: var(--lavender); }
 }
 .nf-credits {
   padding-bottom: 24px;

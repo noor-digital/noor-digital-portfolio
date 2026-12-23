@@ -67,49 +67,49 @@ export default function ContactArt({ mx, parallax }) {
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" focusable="false">
         <defs>
           <linearGradient id="ct-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#171719" stopOpacity="0" />
-            <stop offset="1" stopColor="#262628" stopOpacity="0.9" />
+            <stop offset="0" stopColor="#1e1e2f" stopOpacity="0" />
+            <stop offset="1" stopColor="#2a2941" stopOpacity="0.9" />
           </linearGradient>
           <linearGradient id="ct-beam" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#F7F7F5" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#F5B900" stopOpacity="0" />
+            <stop offset="0" stopColor="#ffffff" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#a5a1c5" stopOpacity="0" />
           </linearGradient>
           <radialGradient id="ct-moon" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="#D5D5D1" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#D5D5D1" stopOpacity="0" />
+            <stop offset="0" stopColor="#e7e5ee" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#e7e5ee" stopOpacity="0" />
           </radialGradient>
         </defs>
 
         <rect width={W} height={H} fill="url(#ct-sky)" />
 
         {STARS.map((s) => (
-          <circle key={s.key} className="nh-ct-star" cx={s.x} cy={s.y} r={s.r} fill="#D5D5D1" style={{ animationDelay: `${s.delay}s` }} />
+          <circle key={s.key} className="nh-ct-star" cx={s.x} cy={s.y} r={s.r} fill="#e7e5ee" style={{ animationDelay: `${s.delay}s` }} />
         ))}
 
         {/* Lune en croissant */}
         <circle cx="1180" cy="86" r="70" fill="url(#ct-moon)" />
-        <circle cx="1180" cy="86" r="22" fill="#D5D5D1" />
-        <circle cx="1190" cy="80" r="20" fill="#171719" />
+        <circle cx="1180" cy="86" r="22" fill="#e7e5ee" />
+        <circle cx="1190" cy="80" r="20" fill="#1e1e2f" />
 
         {/* Plan lointain */}
         <motion.g style={parallax ? { x: farX } : undefined}>
           {FAR.map((b) => (
-            <rect key={b.x} x={b.x} y={b.y} width={b.w} height={b.h + 2} fill="#262628" />
+            <rect key={b.x} x={b.x} y={b.y} width={b.w} height={b.h + 2} fill="#2b2a43" />
           ))}
         </motion.g>
 
         {/* Phare des Mamelles : faisceau qui balaie lentement */}
         <g className="nh-ct-lighthouse">
           <polygon className="nh-ct-beamray" points="340,150 1100,70 1100,240" fill="url(#ct-beam)" />
-          <polygon points="334,150 346,150 350,300 330,300" fill="#38383a" />
-          <rect x="328" y="138" width="24" height="14" fill="#454547" />
-          <rect x="334" y="144" width="12" height="6" fill="#F7F7F5" />
+          <polygon points="334,150 346,150 350,300 330,300" fill="#3c3b5a" />
+          <rect x="328" y="138" width="24" height="14" fill="#4a486c" />
+          <rect x="334" y="144" width="12" height="6" fill="#ffffff" />
         </g>
 
         {/* Plan proche + fenêtres */}
         <motion.g style={parallax ? { x: nearX } : undefined}>
           {NEAR.map((b) => (
-            <rect key={b.x} x={b.x} y={b.y} width={b.w} height={b.h + 2} fill="#1c1c1e" />
+            <rect key={b.x} x={b.x} y={b.y} width={b.w} height={b.h + 2} fill="#1f1f31" />
           ))}
           {windows.map((w) => (
             <rect
@@ -119,7 +119,7 @@ export default function ContactArt({ mx, parallax }) {
               y={w.y}
               width="8"
               height="11"
-              fill={w.warm ? '#F1C27B' : '#F5B900'}
+              fill={w.warm ? '#cdcade' : '#a5a1c5'}
               style={w.blink ? { animationDelay: `${w.delay}s` } : undefined}
             />
           ))}

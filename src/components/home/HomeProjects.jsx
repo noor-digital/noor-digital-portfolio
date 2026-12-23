@@ -1,183 +1,113 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import useMediaQuery from '../../hooks/useMediaQuery.js';
 import { home } from '../../data/site.js';
 import { projects } from '../../data/projects.js';
-import TitleReveal from './TitleReveal.jsx';
-import Cta from './Cta.jsx';
-import ProjectArt from './art/ProjectArt.jsx';
+import { withBase } from '../../lib/projectsUtil.js';
+import createLiquid from './liquid.js';
 
-// Projets en « bande » : sur grand écran, la section reste en place et le défilement vertical
-// fait avancer la bande horizontalement (un défilement natif, jamais détourné : la molette,
-// le clavier et le scroll tactile gardent leur comportement). Sur mobile ou avec « mouvement
-// réduit », la bande devient un rail horizontal à glisser, avec accroche.
+const total = projects.length;
 
-const POLY_A = 'polygon(0 0, 100% 0, 100% 100%, 7% 100%)';
-const POLY_B = 'polygon(7% 0, 100% 0, 100% 100%, 0 100%)';
-
-function ProjectPanel({ project, index }) {
-  const { code, details } = home.projects;
-  const plateRef = useRef(null);
-
-  // Au survol, les deux plans de l’illustration glissent en sens inverse et le cadrage se resserre.
-  function onMove(event) {
-    const el = plateRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--px', (((event.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
-    el.style.setProperty('--py', (((event.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
-  }
-  function onLeave() {
-    plateRef.current?.style.setProperty('--px', '0');
-    plateRef.current?.style.setProperty('--py', '0');
-  }
-
-  return (
-    <article className="nh-pcard" data-offset={index % 2}>
-      <div
-        className="nh-panel nh-pcard__plate"
-        ref={plateRef}
-        style={{ '--poly': index % 2 === 0 ? POLY_A : POLY_B }}
-        onPointerMove={onMove}
-        onPointerLeave={onLeave}
-      >
-        <div className="nh-panel__in">
-          <div className="nh-pcard__art">
-            {project.image ? (
-              <img
-                className="nh-pcard__img"
-                src={`${import.meta.env.BASE_URL}${project.image.src}`}
-                alt={project.image.alt}
-                width={project.image.width}
-                height={project.image.height}
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <ProjectArt slug={project.slug} name={project.name} index={index} />
-            )}
-            <span className="nh-pcard__cat">{project.category}</span>
-          </div>
-
-          <div className="nh-pcard__reveal">
-            <p>{project.description}</p>
-            <ul className="nh-pcard__tech">
-              {project.tech.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <div className="nh-pcard__links">
-              <span className="nh-pcard__more">{details}</span>
-              {project.github && (
-                <a className="nh-pcard__code" href={project.github} target="_blank" rel="noopener noreferrer">
-                  {code} <span className="visually-hidden">de {project.name} (s’ouvre dans un nouvel onglet)</span>
-                </a>
-              )}
-              {project.demo && (
-                <a className="nh-pcard__code" href={project.demo} target="_blank" rel="noopener noreferrer">
-                  Démo <span className="visually-hidden">de {project.name} (s’ouvre dans un nouvel onglet)</span>
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <h3 className="nh-pcard__name">
-        <Link className="nh-pcard__link" to={{ pathname: '/projets', hash: `#${project.slug}` }}>
-          {project.name}
-        </Link>
-      </h3>
-    </article>
-  );
-}
-
+// Vitrine immersive : l'écran reste fixe, le défilement fait couler un projet dans le suivant.
 export default function HomeProjects() {
-  const reduce = useReducedMotion();
-  const wide = useMediaQuery('(min-width: 960px) and (min-height: 540px)');
-  const pinned = wide && !reduce;
+  const { title, link, code, details } = home.projects;
+  const section = useRef(null);
+  const canvas = useRef(null);
+  const cursor = useRef(null);
+  const pointer = useRef({ mouse: [0.5, 0.5], hover: 0 });
+  const [active, setActive] = useState(0);
+  const [fallback, setFallback] = useState(false);
+  const p = projects[active];
 
-  const sectionRef = useRef(null);
-  const trackRef = useRef(null);
-  const [dist, setDist] = useState(0);
-
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
-  const x = useTransform(scrollYProgress, (v) => -v * dist);
-  const bar = useTransform(scrollYProgress, [0, 1], [0, 1]);
-
-  // Distance à parcourir = largeur de la bande moins la largeur de l’écran. Elle fixe la hauteur de la section.
-  useLayoutEffect(() => {
-    if (!pinned) return undefined;
-    const measure = () => {
-      const track = trackRef.current;
-      if (track) setDist(Math.max(0, track.scrollWidth - window.innerWidth));
+  useEffect(() => {
+    const draw = createLiquid(canvas.current, projects.map((x) => ({ name: x.name, src: x.image && withBase(x.image.src) })));
+    if (!draw) {
+      setFallback(true);
+    }
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frame = 0;
+    let pos = null;
+    let hover = 0;
+    const loop = (time) => {
+      frame = requestAnimationFrame(loop);
+      const box = section.current.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > window.innerHeight) return;
+      const target = Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight))) * (total - 1);
+      const previous = pos ?? target;
+      pos = calm ? target : previous + (target - previous) * 0.08; // inertie
+      hover += (pointer.current.hover - hover) * 0.08;
+      const from = Math.min(total - 2, Math.floor(pos));
+      // Chaque projet se pose, puis la transition occupe le milieu du trajet.
+      const mix = Math.min(1, Math.max(0, (pos - from - 0.2) / 0.6));
+      section.current.style.setProperty('--pos', (pos / (total - 1)).toFixed(4));
+      setActive(Math.round(pos));
+      draw?.({ from, to: from + 1, p: mix, vel: calm ? 0 : Math.max(-1, Math.min(1, (target - pos) * 2)), t: time / 1000, mouse: pointer.current.mouse, hover: calm ? 0 : hover });
     };
-    measure();
-    const observer = new ResizeObserver(measure);
-    if (trackRef.current) observer.observe(trackRef.current);
-    window.addEventListener('resize', measure);
-    document.fonts?.ready.then(measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('resize', measure);
-    };
-  }, [pinned]);
+    frame = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
-  // Focus clavier sur une carte hors champ : on fait défiler la page jusqu’au bon endroit,
-  // la bande suit (sans ça le navigateur décalerait la bande à la main et casserait l’alignement).
-  function onFocusCapture(event) {
-    if (!pinned || dist <= 0) return;
-    const card = event.target.closest?.('.nh-pcard, .nh-proj__end');
-    const section = sectionRef.current;
-    if (!card || !section) return;
-    const left = card.offsetLeft;
-    const visible = left + x.get(); // position actuelle de la carte à l’écran
-    const margin = window.innerWidth * 0.08;
-    if (visible >= margin && visible + card.offsetWidth <= window.innerWidth - margin) return;
-    const target = Math.min(Math.max(left - margin, 0), dist);
-    const top = section.getBoundingClientRect().top + window.scrollY + target;
-    window.scrollTo({ top, behavior: 'auto' });
-  }
-
-  const { title, text, link, note } = home.projects;
+  const move = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const box = e.currentTarget.getBoundingClientRect();
+    pointer.current = { mouse: [(e.clientX - box.left) / box.width, 1 - (e.clientY - box.top) / box.height], hover: 1 };
+    cursor.current.style.transform = `translate(${e.clientX - box.left}px, ${e.clientY - box.top}px)`;
+  };
 
   return (
-    <section
-      id="projets"
-      ref={sectionRef}
-      className={`nh-proj${pinned ? ' nh-proj--pinned' : ''}`}
-      style={pinned ? { height: `calc(100svh + ${dist}px)` } : undefined}
-      aria-labelledby="projects-title"
-    >
-      <div className="nh-proj__stick">
-        <motion.div
-          className="nh-proj__track"
-          ref={trackRef}
-          style={pinned ? { x } : undefined}
-          onFocusCapture={onFocusCapture}
-        >
-          <div className="nh-proj__lead">
-            <TitleReveal lines={[title]} id="projects-title" className="nh-proj__title" />
-            <p className="nh-proj__text">{text}</p>
-            <p className="nh-proj__note">{note}</p>
-          </div>
+    <section id="projets" ref={section} className="hpw" style={{ height: `${total * 100}vh` }} aria-labelledby="projects-title">
+      <div className="hpw__stick">
+        <header className="hpw__top">
+          <h2 id="projects-title">{title}</h2>
+          <Link to="/projets">{link} →</Link>
+        </header>
 
-          {projects.map((project, i) => (
-            <ProjectPanel key={project.slug} project={project} index={i} />
-          ))}
+        <div className="hpw__stage">
+          <Link
+            to={`/projets#${p.slug}`}
+            className="hpw__frame"
+            aria-label={`${details} : ${p.name}`}
+            onPointerMove={move}
+            onPointerLeave={() => {
+              pointer.current.hover = 0;
+            }}
+          >
+            <canvas ref={canvas} />
+            {fallback && p.image && <img src={withBase(p.image.src)} alt="" />}
+            <span className="hpw__cursor" ref={cursor} aria-hidden="true">
+              <b>Voir</b>
+            </span>
+          </Link>
+          <h3 key={p.slug} aria-label={p.name}>
+            {p.name.split(' ').map((word, w) => (
+              <span className="hpw__word" key={w} aria-hidden="true">
+                {[...word].map((letter, i) => (
+                  <i key={i} style={{ animationDelay: `${w * 0.12 + i * 0.035}s` }}>
+                    {letter}
+                  </i>
+                ))}
+              </span>
+            ))}
+          </h3>
+        </div>
 
-          <div className="nh-proj__end">
-            <p>{projects.length} projets, tous avec leur code source sur GitHub.</p>
-            <Cta to="/projets">{link}</Cta>
+        <footer className="hpw__foot">
+          <p key={p.slug}>
+            <b>{p.category}</b> {p.tech.slice(0, 3).join(' · ')}
+          </p>
+          <div>
+            {p.demo && (
+              <a href={p.demo} target="_blank" rel="noopener noreferrer">
+                Démo ↗
+              </a>
+            )}
+            {p.github && (
+              <a href={p.github} target="_blank" rel="noopener noreferrer">
+                {code} ↗
+              </a>
+            )}
           </div>
-        </motion.div>
-
-        {pinned && (
-          <div className="nh-proj__progress" aria-hidden="true">
-            <motion.span style={{ scaleX: bar }} />
-          </div>
-        )}
+          <span className="hpw__line" aria-hidden="true" />
+        </footer>
       </div>
     </section>
   );

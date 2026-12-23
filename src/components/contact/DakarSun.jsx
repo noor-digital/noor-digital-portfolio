@@ -33,15 +33,15 @@ export default function DakarSun() {
   return (
     <div className="nh-ct-sun">
       <svg viewBox="0 0 200 76" aria-hidden="true" focusable="false">
-        <path d="M20 64A80 52 0 0 1 180 64" fill="none" stroke="#D5D5D1" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="3 7" />
-        <path d="M8 64H192" stroke="#D5D5D1" strokeOpacity="0.5" strokeWidth="2" />
+        <path d="M20 64A80 52 0 0 1 180 64" fill="none" stroke="#e7e5ee" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="3 7" />
+        <path d="M8 64H192" stroke="#e7e5ee" strokeOpacity="0.5" strokeWidth="2" />
         {day ? (
           <>
-            <circle cx={x} cy={y} r="13" fill="#F5B900" fillOpacity="0.18" />
-            <circle cx={x} cy={y} r="7" fill="#F5B900" />
+            <circle cx={x} cy={y} r="13" fill="#a5a1c5" fillOpacity="0.18" />
+            <circle cx={x} cy={y} r="7" fill="#a5a1c5" />
           </>
         ) : (
-          <circle cx="100" cy="72" r="7" fill="#D5D5D1" fillOpacity="0.5" />
+          <circle cx="100" cy="72" r="7" fill="#e7e5ee" fillOpacity="0.5" />
         )}
       </svg>
       <p>

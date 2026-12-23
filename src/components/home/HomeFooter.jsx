@@ -95,7 +95,7 @@ export default function HomeFooter() {
             <p className="nh-footer__owner">
               <strong>{site.owner}</strong>
               <span>
-                Développeur web full stack · {site.location}
+                {site.jobTitle} · {site.location}
               </span>
               <span className="nh-footer__stack">{site.stackLine}</span>
             </p>
@@ -149,7 +149,6 @@ export default function HomeFooter() {
             </ul>
           </Reveal>
         </div>
-
 
         <div className="nh-footer__bottom">
           <p className="nh-footer__copy">© {year} {site.name}. Tous droits réservés.</p>

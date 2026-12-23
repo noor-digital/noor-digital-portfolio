@@ -1,11 +1,16 @@
-import Logo, { LogoMark } from '../Logo.jsx';
+import { Link } from 'react-router-dom';
+import BrandLogo from '../BrandLogo.jsx';
 
-// Emblème officiel (RAYON) pour les fiches : posé sur sa pastille #171719 (voir .nh-ab-*__mark).
-export function HomeMark({ className = 'brand-mark' }) {
-  return <LogoMark className={className} />;
+// Symbole officiel seul (croissant et rayon), pour les petits emplacements : fiches de la page À propos.
+export function HomeMark({ className = 'nh-mark' }) {
+  return <BrandLogo variant="symbol" on="dark" className={className} />;
 }
 
-// Marque de l’en-tête, du menu et du pied de page : logo horizontal officiel.
+// Logo officiel horizontal pour l’en-tête, le menu et le pied de page des pages à direction manga.
 export default function HomeBrand({ onClick }) {
-  return <Logo onClick={onClick} />;
+  return (
+    <Link to="/" className="nh-brand" aria-label="NOOR DIGITAL — Accueil" onClick={onClick}>
+      <BrandLogo variant="horizontal" on="dark" collapse className="nh-brand__logo" />
+    </Link>
+  );
 }

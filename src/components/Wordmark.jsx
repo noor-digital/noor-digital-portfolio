@@ -1,6 +1,12 @@
-import Logo from './Logo.jsx';
+import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo.jsx';
 
-// Conservé pour les écrans qui utilisent l’ancien gabarit (page introuvable) : même logo officiel.
+// Logo officiel RAYON (horizontal, variante pour fond sombre) en lien vers l’accueil.
+// Le lien porte le nom accessible : l’image est décorative (alt vide).
 export default function Wordmark({ onClick }) {
-  return <Logo onClick={onClick} />;
+  return (
+    <Link to="/" className="wordmark" aria-label="NOOR DIGITAL — Accueil" onClick={onClick}>
+      <BrandLogo variant="horizontal" on="dark" collapse className="wordmark__logo" />
+    </Link>
+  );
 }

@@ -5,7 +5,7 @@ import { projectsPage } from '../../data/site.js';
 const pad = (n) => String(n).padStart(2, '0');
 
 // Filtres par catégorie. Vrais <button> (clavier + toucher), `aria-pressed` pour la catégorie active ;
-// le remplissage turquoise glisse d’un bouton à l’autre.
+// le remplissage doré glisse d’un bouton à l’autre.
 export default function ProjectFilterBar({ options, active, onChange }) {
   return (
     <div className="nh-pj-filter" role="group" aria-label={projectsPage.filterLabel}>

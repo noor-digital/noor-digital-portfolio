@@ -16,13 +16,13 @@ body {
 }
 
 ::selection {
-  background: var(--amber);
-  color: var(--on-amber);
+  background: var(--violet);
+  color: var(--on-violet);
 }
 
 /* Focus visible et cohérent sur tout le site. */
 :focus-visible {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--violet);
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -43,8 +43,8 @@ main:focus {
   left: var(--gutter);
   z-index: 200;
   padding: 12px 20px;
-  background: var(--amber);
-  color: var(--on-amber);
+  background: var(--violet);
+  color: var(--on-violet);
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
   letter-spacing: 0.08em;

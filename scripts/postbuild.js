@@ -78,7 +78,15 @@ function withMeta(html, { title, description, url }) {
       `<meta property="og:url" content="${url}" />`,
     ],
     [/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url}" />`],
-    // Image de partage : URL absolue, toujours alignée sur l’adresse de déploiement (GitHub Pages ou Vercel).
+    // Partage social : titre et description propres à chaque page, image officielle à l’adresse réelle du site.
+    [
+      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:title" content="${escapeAttr(title)}" />`,
+    ],
+    [
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:description" content="${escapeAttr(description)}" />`,
+    ],
     [
       /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
       `<meta property="og:image" content="${siteUrl}og-image.png" />`,
@@ -176,6 +184,10 @@ for (const route of routes) {
   }
 }
 if (!existsSync(join(dist, '404.html'))) problems.push('404.html manquant');
+// Ressources de marque référencées par le HTML : elles doivent exister dans le build.
+for (const asset of ['og-image.png', 'favicon.ico', 'favicon-32x32.png', 'favicon-16x16.png', 'apple-touch-icon.png']) {
+  if (!existsSync(join(dist, asset))) problems.push(`ressource de marque manquante : ${asset}`);
+}
 
 if (problems.length > 0) {
   console.error('postbuild : échec\n - ' + problems.join('\n - '));

@@ -67,7 +67,7 @@ export default function HomeMenu({ currentPath, onClose }) {
     >
       {/* Traits de concentration : la même grammaire que le Hero, en fond. */}
       <svg className="nh-menu__lines" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <g fill="#F7F7F5">
+        <g fill="#ffffff">
           {Array.from({ length: 22 }, (_, i) => {
             const a = (i / 22) * Math.PI * 2;
             const p = (r, d) => `${Math.round(330 + Math.cos(a + d) * r)},${Math.round(120 + Math.sin(a + d) * r)}`;

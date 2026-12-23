@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { EASE } from '../../lib/motion.js';
 import useMediaQuery from '../../hooks/useMediaQuery.js';
-import { home } from '../../data/site.js';
+import { home, site } from '../../data/site.js';
 import HeroScene from './HeroScene.jsx';
 import Cta from './Cta.jsx';
 
@@ -64,7 +64,17 @@ export default function Hero() {
   return (
     <section className={`nh-hero${flat ? ' nh-hero--still' : ''}`} ref={sectionRef} aria-label="Présentation">
       <div className="nh-hero__stick" ref={hostRef}>
-        <HeroScene frame={frame} intro={false} parallax={!reduce} progress={progress} hostRef={hostRef} />
+        <HeroScene frame={frame} intro={!reduce} parallax={!reduce} progress={progress} hostRef={hostRef} />
+
+        {/* Entrée manga : cases qui s’ouvrent, lignes de vitesse, impact. Purement décoratif. */}
+        <div className="mg" aria-hidden="true">
+          <i className="mg__lines" />
+          <i className="mg__ring" />
+          <i className="mg__flash" />
+          <i className="mg__cut mg__cut--a" />
+          <i className="mg__cut mg__cut--b" />
+          <b className="mg__sfx" lang="ja">ドン!</b>
+        </div>
 
         {/* Cadre de case : quatre coins, comme les repères d’une planche. */}
         <span className="nh-hero__corner nh-hero__corner--tl" aria-hidden="true" />
@@ -81,7 +91,7 @@ export default function Hero() {
         >
           {brand}
           <i />
-          <span>Applications web et expériences digitales</span>
+          <span>{site.jobTitle}</span>
         </motion.p>
 
         <motion.div className="nh-hero__copy" style={flat ? undefined : { x: copyX, opacity: copyOpacity }}>
@@ -89,6 +99,7 @@ export default function Hero() {
             <Rise delay={0.9} className="nh-hero__id">
               <span className="nh-hero__slash" aria-hidden="true" />
               <p className="nh-hero__byline">{byline}</p>
+              <p className="nh-hero__role">{site.jobTitle}</p>
             </Rise>
 
             <h1 className="nh-hero__title" tabIndex={-1}>

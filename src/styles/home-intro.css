@@ -1,0 +1,34 @@
+/* Entrée manga du hero. Impact à 1,05 s. */
+.nh-hero::before { content: ''; position: absolute; z-index: 3; inset: 0 0 auto; height: calc(var(--header-h) + 50px); background: linear-gradient(#151522e6 45%, transparent); pointer-events: none; }
+.mg { position: absolute; z-index: 4; inset: 0; overflow: hidden; pointer-events: none; }
+.mg > * { position: absolute; }
+.mg__lines { inset: -30%; background: repeating-conic-gradient(from 0deg at 62% 50%, #f2f0f5 0 .35deg, transparent .35deg 2.3deg, #b9b6d2 2.3deg 2.5deg, transparent 2.5deg 5.7deg); -webkit-mask-image: radial-gradient(circle at 62% 50%, transparent 14%, #000 48%); mask-image: radial-gradient(circle at 62% 50%, transparent 14%, #000 48%); animation: mg-lines 2.4s ease-out both, mg-jitter .12s steps(2) 14; }
+.mg__cut { inset: 0; background: #151522; }
+.mg__cut--a { clip-path: polygon(0 0, 64% 0, 36% 100%, 0 100%); animation: mg-cut-a .7s .25s cubic-bezier(.8,0,.2,1) both; }
+.mg__cut--b { clip-path: polygon(64% 0, 100% 0, 100% 100%, 36% 100%); animation: mg-cut-b .7s .25s cubic-bezier(.8,0,.2,1) both; }
+.mg__flash { inset: 0; background: #f2f0f5; animation: mg-flash .45s 1.05s ease-out both; }
+.mg__ring { left: 72%; top: 55%; width: 40vmax; aspect-ratio: 1; translate: -50% -50%; border: 6px solid #f2f0f5; border-radius: 50%; animation: mg-ring .8s 1.05s cubic-bezier(.1,.7,.3,1) both; }
+.mg__sfx { right: 4%; top: 18%; font-size: clamp(3.5rem, 12vw, 10rem); font-weight: 900; line-height: 1; color: #f2f0f5; -webkit-text-stroke: 8px #151522; paint-order: stroke fill; text-shadow: 8px 8px 0 #7773a6; animation: mg-sfx 1.5s 1.05s both; }
+/* Traînée du personnage pendant sa course, puis respiration. */
+.nh-hero .sc-intro--stage { animation: mg-trail .9s .55s both; }
+.nh-hero .sc-depth:has(> .sc-intro--stage) { animation: mg-breathe 4.5s 2.4s ease-in-out infinite alternate; }
+.nh-hero__stick { animation: mg-shake .45s 1.05s; }
+.nh-hero .nh-hero__line { animation: mg-slam .5s cubic-bezier(.2,1.4,.4,1) 1.15s both; }
+.nh-hero .nh-hero__line--outline { animation-delay: 1.32s; }
+.nh-hero .nh-hero__id { animation: mg-slide .5s 1.45s both; }
+.nh-hero .nh-hero__intro { animation: mg-slide .5s 1.6s both; }
+.nh-hero .nh-hero__actions { animation: mg-slide .5s 1.75s both; }
+@keyframes mg-lines { 0%, 45% { opacity: .9; transform: scale(1); } 100% { opacity: .07; transform: scale(1.12); } }
+@keyframes mg-jitter { to { rotate: 1.2deg; } }
+@keyframes mg-cut-a { to { transform: translateX(-70%); } }
+@keyframes mg-cut-b { to { transform: translateX(70%); } }
+@keyframes mg-flash { 0% { opacity: 0; } 15% { opacity: .85; } 100% { opacity: 0; } }
+@keyframes mg-ring { from { opacity: 1; scale: .1; } to { opacity: 0; scale: 2.2; } }
+@keyframes mg-sfx { 0% { opacity: 0; transform: scale(2.6) rotate(-20deg); } 16%, 75% { opacity: 1; transform: scale(1) rotate(-8deg); } 100% { opacity: 0; transform: scale(1.15) rotate(-8deg); } }
+@keyframes mg-trail { 0%, 55% { filter: drop-shadow(70px 0 0 #7773a6cc) drop-shadow(70px 0 0 #b9b6d266); } 100% { filter: none; } }
+@keyframes mg-breathe { to { translate: 0 -10px; } }
+@keyframes mg-shake { 20% { translate: -10px 7px; } 40% { translate: 9px -6px; } 60% { translate: -6px -4px; } 80% { translate: 4px 3px; } }
+@keyframes mg-slam { from { opacity: 0; transform: scale(1.7) skewX(-12deg); } }
+@keyframes mg-slide { from { opacity: 0; transform: translateX(-60px); } }
+@media (max-aspect-ratio: 1/1) { .mg__ring { left: 55%; top: 66%; } .mg__sfx { top: 34%; } }
+@media (prefers-reduced-motion: reduce) { .mg { display: none; } .nh-hero *, .nh-hero__stick { animation: none !important; } }

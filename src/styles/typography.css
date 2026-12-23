@@ -1,4 +1,4 @@
-/* Typographie : Archivo (titres) · Zen Kaku Gothic New (texte) · JetBrains Mono (repères) */
+/* Typographie éditoriale : Poppins (calibrée dans fonts.css) · JetBrains Mono */
 
 .display,
 .page-title,
@@ -76,11 +76,11 @@ h2.h2,
 }
 
 .mono--accent {
-  color: var(--amber);
+  color: var(--lavender);
 }
 
 em.accent,
 .accent-italic {
   font-style: italic;
-  color: var(--amber);
+  color: var(--lavender);
 }

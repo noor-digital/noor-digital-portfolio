@@ -25,7 +25,7 @@ function luminance(hex) {
 // Sur le fond sombre du site : logos presque noirs → ivoire ; logos trop ternes (Composer, MySQL) → éclaircis de 45 %.
 function onDark(hex) {
   const lum = luminance(hex);
-  if (lum < 0.06) return '#f7f7f5';
+  if (lum < 0.06) return '#ffffff';
   if (lum >= 0.19) return `#${hex}`;
   const n = parseInt(hex, 16);
   const mix = (c) => Math.round(c + (255 - c) * 0.45).toString(16).padStart(2, '0');
@@ -39,7 +39,7 @@ export function techIcon(key) {
     return { color, node: <img src={url} alt="" width="40" height="40" loading="lazy" decoding="async" /> };
   }
   const icon = SIMPLE[key];
-  if (!icon) return { color: '#f5b900', node: null };
+  if (!icon) return { color: '#9f86e0', node: null };
   const fill = onDark(icon.hex);
   return {
     color: fill,

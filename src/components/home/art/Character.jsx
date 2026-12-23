@@ -6,7 +6,7 @@ import { useId } from 'react';
 // Construction :
 //  - chaque pièce (pan de manteau, écharpe, mèches) est un groupe indépendant : les classes
 //    `ch-*` (voir home.css) les font osciller avec des phases différentes, comme sous un vent régulier ;
-//  - le liseré turquoise n’est pas dessiné à la main : chaque pièce est copiée, décalée, puis
+//  - le liseré doré n’est pas dessiné à la main : chaque pièce est copiée, décalée, puis
 //    soustraite d’elle-même par un masque. Il reste un croissant sur le bord tourné vers la lumière ;
 //  - la variable CSS `--rim` (0 à 1) règle l’intensité du liseré : la scène la relie au pointeur.
 //
@@ -14,9 +14,9 @@ import { useId } from 'react';
 // incliné de -3° autour des pieds ; une fois la rotation appliquée, elle se trouve en (18.8, 71.2)
 // (c’est cette position, et non l’ancienne, qui sert à caler toute la scène).
 
-const INK = '#101012';
-const LIGHT = '#F5B900';
-const SCARF = '#5A5A5C';
+const INK = '#151521';
+const LIGHT = '#a5a1c5';
+const SCARF = '#5c5983';
 
 export const CHARACTER_BOX = { width: 600, height: 720, orb: { x: 18.8, y: 71.2 }, ground: 700 };
 
@@ -79,10 +79,10 @@ export default function Character({ className, orb = true, title, ...rest }) {
             <path d={COAT} />
           </clipPath>
           <g clipPath={`url(#${clip})`}>
-            <path d="M184 130 L262 130 L236 580 L140 580 Z" fill="#2A2A2C" />
-            <path d="M300 130 L370 130 L370 580 L330 580 Z" fill="#0B0B0D" />
-            <path d="M184 300 L342 292 L342 306 L182 314 Z" fill="#363638" />
-            <g stroke="#F7F7F5" strokeOpacity=".3" strokeWidth="1.4" fill="none">
+            <path d="M184 130 L262 130 L236 580 L140 580 Z" fill="#2c2c44" />
+            <path d="M300 130 L370 130 L370 580 L330 580 Z" fill="#0f0f18" />
+            <path d="M184 300 L342 292 L342 306 L182 314 Z" fill="#3c3b5a" />
+            <g stroke="#ffffff" strokeOpacity=".3" strokeWidth="1.4" fill="none">
               <path d="M232 316 L206 540" />
               <path d="M264 312 L262 560" />
               <path d="M298 308 L322 540" />
@@ -122,7 +122,7 @@ export default function Character({ className, orb = true, title, ...rest }) {
         {orb && (
           <g transform={`translate(${CHARACTER_BOX.orb.x} ${CHARACTER_BOX.orb.y})`}>
             <g className="ch-orb">
-              <path d="M0 -38 L6 -7 L38 0 L6 7 L0 38 L-6 7 L-38 0 L-6 -7 Z" fill="#F7F7F5" />
+              <path d="M0 -38 L6 -7 L38 0 L6 7 L0 38 L-6 7 L-38 0 L-6 -7 Z" fill="#ffffff" />
               <circle r="8" fill="#fff" />
             </g>
           </g>

@@ -4,7 +4,7 @@ import { aboutPage, studio } from '../../data/site.js';
 import { noor } from '../../data/values.js';
 import { LightRosette } from '../islamic/Geometry.jsx';
 
-// « Pourquoi NOOR » : le mot en filigrane, un faisceau turquoise qui s’allume avec le défilement et révèle le texte,
+// « Pourquoi NOOR » : le mot en filigrane, un faisceau doré qui s’allume avec le défilement et révèle le texte,
 // et la SEULE carte claire de la page (la citation). Texte : studio.text (data/site.js). Seuls transform et opacity bougent.
 export default function WhyNoor() {
   const t = aboutPage.why;

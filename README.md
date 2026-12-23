@@ -62,8 +62,7 @@ Les prestations, livrables et étapes de travail sont décrits dans le portfolio
 - Vite 8.
 - Motion for React.
 - CSS personnalisé et composants réutilisables.
-- Polices auto-hébergées via Fontsource : Archivo (titres), Zen Kaku Gothic New (texte), JetBrains Mono (repères) et deux polices arabes pour la basmala et les valeurs.
-- Identité visuelle NOOR DIGITAL (logo RAYON, palette noir / or / blanc cassé) : voir [`brand/README.md`](brand/README.md).
+- Polices auto-hébergées via Fontsource.
 - Génération des pages statiques, métadonnées, sitemap et fichier robots après compilation.
 - Déploiement automatisé sur GitHub Pages avec GitHub Actions.
 
@@ -94,8 +93,6 @@ Le build exécute également `scripts/postbuild.js`, qui génère les fichiers H
 ## Organisation du projet
 
 ```text
-brand/                # Identité visuelle : kit officiel (intact) et règles d’usage
-public/brand/         # Logos et icônes servis par le site
 src/
 ├── components/       # Composants des pages et éléments réutilisables
 ├── data/             # Contenus : profil, projets, services, compétences et valeurs

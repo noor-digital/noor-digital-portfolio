@@ -5,7 +5,7 @@
   position: relative;
   overflow: hidden;
   padding: calc(var(--header-h) + clamp(28px, 5vw, 64px)) 0 clamp(64px, 8vw, 104px);
-  background: linear-gradient(180deg, #171719 0%, #262628 100%);
+  background: linear-gradient(180deg, #1e1e2f 0%, #2a2941 100%);
 }
 /* Fines lignes de vitesse en fond : une par page, orientées différemment. */
 .nh-ab-hero::before {
@@ -16,7 +16,7 @@
   opacity: 0.5;
 }
 .nh-ab-hero::before {
-  background: repeating-linear-gradient(115deg, transparent 0 46px, rgba(213, 213, 209, 0.045) 46px 47px);
+  background: repeating-linear-gradient(115deg, transparent 0 46px, rgba(231, 229, 238, 0.045) 46px 47px);
   mask-image: linear-gradient(90deg, #000, transparent 70%);
 }
 .nh-ab-hero .container {
@@ -39,7 +39,7 @@
   line-height: 0.92;
 }
 .nh-hero-title .nh-title__mask:nth-child(2) .nh-title__line {
-  color: var(--nh-navy);
+  color: var(--nh-graphite);
   -webkit-text-stroke: clamp(1.5px, 0.18vw, 2.5px) var(--nh-white);
   paint-order: stroke fill;
 }
@@ -75,7 +75,7 @@
 }
 .nh-ab-creds dt {
   font-size: 0.85rem;
-  color: var(--nh-turq);
+  color: var(--lavender);
   font-weight: 600;
 }
 .nh-ab-creds dd {

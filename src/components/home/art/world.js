@@ -107,7 +107,7 @@ export function dust(seed, count = 26) {
     dur: f(7 + rand() * 9),
     delay: f(-rand() * 12),
     rise: Math.round(36 + rand() * 90),
-    tone: rand() > 0.55 ? 'turq' : 'pale',
+    tone: rand() > 0.55 ? 'gold' : 'pale',
   }));
 }
 

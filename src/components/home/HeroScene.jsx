@@ -24,7 +24,7 @@ const SHIFT_Y = 10;
 function DepthLayer({ depth, sx, sy, intro, from, delay = 0, duration = 1.2, style, introClass = '', children }) {
   const x = useTransform(sx, (v) => v * SHIFT_X * depth);
   const y = useTransform(sy, (v) => v * SHIFT_Y * depth);
-  const target = { opacity: 1, y: 0, scale: 1 };
+  const target = { opacity: 1, x: 0, y: 0, scale: 1, skewX: 0 };
   if (from?.clipPath) target.clipPath = 'inset(0% 0% 0% 0%)';
   return (
     <motion.div className="sc-depth" style={{ x, y }}>
@@ -55,7 +55,7 @@ export default function HeroScene({ frame, intro, parallax, progress, hostRef })
   const sx = useSpring(mx, { stiffness: 70, damping: 20, mass: 0.7 });
   const sy = useSpring(my, { stiffness: 70, damping: 20, mass: 0.7 });
 
-  // Intensité du liseré turquoise : plus le pointeur est proche de la lumière, plus il s’allume.
+  // Intensité du liseré doré : plus le pointeur est proche de la lumière, plus il s’allume.
   const near = useMotionValue(0);
   const rimSpring = useSpring(near, { stiffness: 90, damping: 24 });
   const rim = useTransform(rimSpring, (v) => 0.55 + v * 0.45);
@@ -136,9 +136,9 @@ export default function HeroScene({ frame, intro, parallax, progress, hostRef })
         <DepthLayer
           {...layer}
           depth={DEPTH.stage}
-          from={{ opacity: 0, y: 60, scale: 1.04, clipPath: 'inset(100% 0% 0% 0%)' }}
-          delay={0.65}
-          duration={1.5}
+          from={{ opacity: 0, x: '55%', y: -60, scale: 1.35, skewX: -16 }}
+          delay={0.55}
+          duration={0.65}
           introClass="sc-intro--stage"
           style={{ '--rim': rim }}
         >

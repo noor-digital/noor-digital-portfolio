@@ -8,9 +8,9 @@ export const site = {
   signature: 'La lumière qui structure',
   // La personne derrière NOOR DIGITAL : c’est elle que le visiteur doit identifier en premier.
   owner: 'Mamadou Dia Seck',
-  jobTitle: 'Full Stack Web Developer',
+  jobTitle: 'Software Developer — Web Applications & SaaS',
   stackLine: 'PHP · Laravel · JavaScript',
-  role: 'Full Stack Web Developer | PHP • Laravel • JavaScript',
+  role: 'Software Developer — Web Applications & SaaS | PHP • Laravel • JavaScript',
   location: 'Dakar, Sénégal',
   timezone: 'Africa/Dakar',
   email: 'papeseck.dev@gmail.com',
@@ -50,9 +50,9 @@ export const routes = [
     path: '/',
     index: '01',
     label: 'Accueil',
-    title: 'NOOR DIGITAL — Développeur web full stack à Dakar',
+    title: 'NOOR DIGITAL — Software Developer — Web Applications & SaaS',
     description:
-      'Portfolio de NOOR DIGITAL : développeur web full stack (PHP, Laravel, JavaScript) basé à Dakar. La lumière qui structure.',
+      'NOOR DIGITAL : Software Developer — Web Applications & SaaS. Développeur full stack (PHP, Laravel, JavaScript) à Dakar. La lumière qui structure.',
   },
   {
     path: '/a-propos',
@@ -110,7 +110,7 @@ export const studio = {
     'Derrière ce nom, il n’y a pas une agence : il y a un seul développeur, qui construit et signe son travail.',
   ],
   facts: [
-    { label: 'Métier', value: 'Full Stack Web Developer' },
+    { label: 'Métier', value: 'Software Developer — Web Applications & SaaS' },
     { label: 'Technologies', value: 'PHP · Laravel · JavaScript · MySQL' },
     { label: 'Études', value: 'UVS — Licence 2 en informatique' },
     { label: 'Basé à', value: 'Dakar, Sénégal' },
@@ -223,7 +223,7 @@ export const home = {
     promise: 'Je construis des expériences digitales qui allient performance, accessibilité et design.',
     sheetTitle: 'Fiche',
     facts: [
-      { label: 'Métier', value: 'Développeur Web Full Stack' },
+      { label: 'Métier', value: site.jobTitle },
       { label: 'Technologies', value: 'PHP, Laravel, JavaScript, MySQL' },
       { label: 'Formation', value: studioFact('Études') },
       { label: 'Basé à', value: site.location },
@@ -280,7 +280,7 @@ export const aboutPage = {
   titleLines: ['Mamadou Dia', 'Seck.'],
   // Ligne de rôle : le second segment alterne parmi des faits réels (technologies de `site` / `skills`).
   role: {
-    lead: 'Développeur web full stack',
+    lead: 'Software Developer',
     words: ['PHP', 'Laravel', 'JavaScript', 'MySQL', 'React'],
   },
   sub: studio.statement,
@@ -376,7 +376,7 @@ export const projectsPage = {
     all: 'Tous',
     categoryLabel: 'Catégories',
     searchLabel: 'Rechercher un projet',
-    searchPlaceholder: 'Nom, description ou technologie',
+    searchPlaceholder: 'Rechercher…',
     techLabel: 'Technologies',
     viewLabel: 'Affichage',
     grid: 'Grille',
@@ -635,6 +635,19 @@ export const contactPage = {
   titleLead: 'Parlons de',
   titleMid: 'votre',
   titleAccent: 'projet.',
+  titleWords: ['projet.', 'site web.', 'application.', 'idée.'],
+  composer: {
+    title: 'Votre message est presque prêt',
+    subject: 'Demande',
+    whatsapp: 'Envoyer sur WhatsApp',
+    email: 'Envoyer par e-mail',
+    options: [
+      { label: 'Site web', text: 'Bonjour, je voudrais un site web clair et rapide pour présenter mon activité. Pouvons-nous en parler ?' },
+      { label: 'Application', text: 'Bonjour, j’ai besoin d’une application web ou SaaS. Pouvons-nous cadrer les fonctionnalités ensemble ?' },
+      { label: 'Amélioration', text: 'Bonjour, j’ai déjà un site et je souhaite l’améliorer. Pouvez-vous y jeter un œil ?' },
+      { label: 'Une idée', text: 'Bonjour, j’ai une idée à structurer et j’aimerais avoir votre avis sur la meilleure façon de commencer.' },
+    ],
+  },
   intro:
     'Un site à créer, une interface à améliorer ou une idée à structurer : dites-moi où vous en êtes, on avance ensemble.',
   gmt: 'Dakar = GMT',

@@ -100,6 +100,46 @@
   align-items: center;
 }
 
+/* Logo officiel — jamais étiré, recoloré ni recréé : on fixe seulement la hauteur, la largeur suit le ratio.
+   Zone de protection : au moins la hauteur du symbole divisée par deux autour du logo (marge du header,
+   gouttières de la page). En dessous de 360 px, le symbole seul remplace la version horizontale. */
+.brand-logo {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  user-select: none;
+}
+.brand-logo--compact {
+  display: none;
+}
+@media (max-width: 359px) {
+  .brand-logo--full {
+    display: none;
+  }
+  .brand-logo--compact {
+    display: block;
+  }
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.wordmark__logo {
+  height: 52px;
+  width: auto;
+}
+.wordmark__logo.brand-logo--compact {
+  height: 40px;
+}
+@media (min-width: 900px) {
+  .wordmark__logo {
+    height: 60px;
+  }
+}
+
 .nav {
   display: none;
   /* Le dernier lien s’aligne visuellement sur la marge droite de la page. */
@@ -160,7 +200,7 @@
 }
 
 .nav__link[aria-current='page'] .mono {
-  color: var(--amber);
+  color: var(--lavender);
 }
 
 .nav__link[aria-current='page']::after {
@@ -173,7 +213,7 @@
   right: clamp(8px, 1vw, 14px);
   bottom: 6px;
   height: 1px;
-  background: var(--amber);
+  background: var(--violet);
 }
 
 .menu-button {
@@ -282,7 +322,7 @@ main {
 }
 
 .mobile-menu__link[aria-current='page'] {
-  color: var(--amber);
+  color: var(--lavender);
 }
 
 .mobile-menu__line {
@@ -319,6 +359,13 @@ main {
 
 .footer__top {
   row-gap: clamp(40px, 6vw, 64px);
+}
+
+.footer__brand .wordmark__logo {
+  height: 76px;
+}
+.footer__brand .wordmark__logo.brand-logo--compact {
+  height: 48px;
 }
 
 .footer__brand {

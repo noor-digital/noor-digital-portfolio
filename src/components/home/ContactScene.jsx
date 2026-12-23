@@ -55,7 +55,7 @@ export default function ContactScene() {
           <svg viewBox={frame.viewBox} preserveAspectRatio={frame.par} focusable="false">
             <defs>
               <pattern id="ct-dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-                <circle cx="4.5" cy="4.5" r="2" fill="#F5B900" />
+                <circle cx="4.5" cy="4.5" r="2" fill="#a5a1c5" />
               </pattern>
               <linearGradient id="ct-fade" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#fff" stopOpacity="0" />
@@ -65,19 +65,19 @@ export default function ContactScene() {
                 <rect x="0" y="220" width="1600" height="340" fill="url(#ct-fade)" />
               </mask>
             </defs>
-            <circle cx="1070" cy="400" r="240" fill="none" stroke="#D5D5D1" strokeOpacity="0.28" strokeWidth="1.5" />
-            <circle cx="1070" cy="400" r="180" fill="#D5D5D1" />
+            <circle cx="1070" cy="400" r="240" fill="none" stroke="#e7e5ee" strokeOpacity="0.28" strokeWidth="1.5" />
+            <circle cx="1070" cy="400" r="180" fill="#e7e5ee" />
             <rect x="0" y="220" width="1600" height="340" fill="url(#ct-dots)" mask="url(#ct-mask)" />
           </svg>
         </motion.div>
         <div className="nh-contact__layer">
           <svg viewBox={frame.viewBox} preserveAspectRatio={frame.par} focusable="false">
             <g transform="translate(0 -340)">
-              <path d={SKY_FAR.d} fill="#2E2E30" stroke="#2E2E30" strokeWidth="2" />
-              <path d={SKY_MID.d} fill="#202022" stroke="#202022" strokeWidth="2" />
+              <path d={SKY_FAR.d} fill="#343350" stroke="#343350" strokeWidth="2" />
+              <path d={SKY_MID.d} fill="#232338" stroke="#232338" strokeWidth="2" />
             </g>
-            <path d="M1130 560V490H1700V560Z" fill="#0F0F11" />
-            <path d="M1130 490H1700" stroke="#D5D5D1" strokeOpacity="0.4" strokeWidth="2" />
+            <path d="M1130 560V490H1700V560Z" fill="#1e1e2f" />
+            <path d="M1130 490H1700" stroke="#e7e5ee" strokeOpacity="0.4" strokeWidth="2" />
             <g transform="translate(1230 140) scale(0.5)">
               <Character x="0" y="0" width="600" height="720" viewBox="0 0 600 720" overflow="visible" />
             </g>

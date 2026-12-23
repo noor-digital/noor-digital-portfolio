@@ -36,17 +36,17 @@
   justify-content: center;
   gap: 14px;
   width: min(100%, 22rem);
-  color: var(--nh-turq);
+  color: var(--lavender);
 }
 .isl-rule__line {
   flex: 1;
   height: 1px;
 }
 .isl-rule__line--l {
-  background: linear-gradient(90deg, transparent, rgba(245, 185, 0, 0.7));
+  background: linear-gradient(90deg, transparent, rgba(165, 161, 197, 0.7));
 }
 .isl-rule__line--r {
-  background: linear-gradient(270deg, transparent, rgba(245, 185, 0, 0.7));
+  background: linear-gradient(270deg, transparent, rgba(165, 161, 197, 0.7));
 }
 .isl-rule__star {
   flex: none;
@@ -98,7 +98,7 @@
   font-size: 0.85rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--nh-turq);
+  color: var(--lavender);
 }
 .isl-quote__body {
   margin: 0;
@@ -135,7 +135,7 @@
   width: clamp(420px, 56vw, 820px);
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
-  color: var(--nh-turq);
+  color: var(--lavender);
   pointer-events: none;
   -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%);
   mask-image: radial-gradient(circle, #000 30%, transparent 72%);
@@ -148,10 +148,10 @@
 }
 .isl-kick-ar {
   padding-left: 12px;
-  border-left: 1px solid rgba(245, 185, 0, 0.45);
+  border-left: 1px solid rgba(165, 161, 197, 0.45);
   font-size: 1.5rem;
   line-height: 1;
-  color: var(--nh-turq);
+  color: var(--lavender);
 }
 
 /* ── Accueil : « نور » à côté de « Noor signifie lumière » ──── */
@@ -165,7 +165,7 @@
   right: clamp(20px, 2.6vw, 36px);
   font-size: clamp(2rem, 3vw, 2.8rem);
   line-height: 1.2;
-  color: var(--nh-navy);
+  color: var(--nh-graphite);
   pointer-events: none;
   user-select: none;
 }

@@ -38,11 +38,11 @@
 }
 
 .hero__cols span {
-  border-left: 1px solid rgba(247, 247, 245, 0.04);
+  border-left: 1px solid rgba(240, 238, 243, 0.04);
 }
 
 .hero__cols span:nth-child(4) {
-  border-right: 1px solid rgba(247, 247, 245, 0.04);
+  border-right: 1px solid rgba(240, 238, 243, 0.04);
 }
 
 .hero__cols span:nth-child(n + 5) {
@@ -57,7 +57,7 @@
     border-right: 0;
   }
   .hero__cols span:nth-child(12) {
-    border-right: 1px solid rgba(247, 247, 245, 0.04);
+    border-right: 1px solid rgba(240, 238, 243, 0.04);
   }
 }
 
@@ -110,7 +110,7 @@
    tombe à la verticale exacte de l’espace entre « La » et « lumière ». Le rayon passe dans cet axe. */
 .hero {
   --hero-gap: clamp(36px, 8vh, 88px);
-  /* Mesuré dans Chromium (ancienne police à empattements) : centre de l’espace « La | lumière » = 0,806 em ;
+  /* Mesuré dans Chromium (Instrument Serif) : centre de l’espace « La | lumière » = 0,806 em ;
      avec 0,32 em de décalage, l’espace « qui | structure » est centré sur le même axe. */
   --ray-x: 0.806em;
   --line2-pad: 0.32em;
@@ -137,7 +137,7 @@
 .hero__ray-line {
   position: absolute;
   inset: 0;
-  background: var(--amber);
+  background: var(--violet);
   transform-origin: top center;
 }
 
@@ -148,7 +148,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--amber);
+  background: var(--violet);
 }
 
 /* Sur mobile et tablette, le titre occupe la largeur : il peut dépasser la référence desktop
@@ -181,7 +181,7 @@
   font-style: italic;
   line-height: 1;
   letter-spacing: -0.01em;
-  color: var(--amber);
+  color: var(--lavender);
 }
 
 .hero__foot {
@@ -234,7 +234,7 @@
 }
 
 .hero__scroll:hover::after {
-  background: var(--amber);
+  background: var(--violet);
   width: 56px;
 }
 
@@ -368,7 +368,7 @@
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   letter-spacing: -0.02em;
   color: var(--ivory);
-  background-image: linear-gradient(var(--amber), var(--amber));
+  background-image: linear-gradient(var(--violet), var(--violet));
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0% 1px;
@@ -379,7 +379,7 @@
 .closing__big-link svg {
   width: 24px;
   height: 24px;
-  color: var(--amber);
+  color: var(--lavender);
   transition: transform 0.4s var(--ease-out);
 }
 
@@ -535,7 +535,7 @@
   right: var(--row-bleed);
   top: -1px;
   height: 1px;
-  background: var(--amber);
+  background: var(--violet);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.6s var(--ease-out);

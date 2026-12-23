@@ -54,7 +54,7 @@ export function SkyLayer({ frame }) {
           ['tone-c', 2.5, 9],
         ].map(([id, r, size]) => (
           <pattern key={id} id={id} width={size} height={size} patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-            <circle cx={size / 2} cy={size / 2} r={r} fill="#F5B900" />
+            <circle cx={size / 2} cy={size / 2} r={r} fill="#a5a1c5" />
           </pattern>
         ))}
         <linearGradient id="tone-fade" x1="0" y1="0" x2="0" y2="1">
@@ -66,7 +66,7 @@ export function SkyLayer({ frame }) {
         </mask>
       </defs>
       {stars.map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width="2.5" height="2.5" fill="#D5D5D1" opacity="0.55" transform={`rotate(45 ${x} ${y})`} />
+        <rect key={`${x}-${y}`} x={x} y={y} width="2.5" height="2.5" fill="#e7e5ee" opacity="0.55" transform={`rotate(45 ${x} ${y})`} />
       ))}
       <g mask="url(#tone-mask)">
         <rect x="-600" y="520" width="2800" height="110" fill="url(#tone-a)" />
@@ -84,7 +84,7 @@ export function MoonLayer({ frame }) {
     <Layer frame={frame}>
       <defs>
         <pattern id="moon-dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-          <circle cx="4.5" cy="4.5" r="2" fill="#98989A" />
+          <circle cx="4.5" cy="4.5" r="2" fill="#9e9bc0" />
         </pattern>
         <mask id="moon-shade">
           <rect x={x - r} y={y - r} width={r * 2} height={r * 2} fill="#fff" />
@@ -94,9 +94,9 @@ export function MoonLayer({ frame }) {
           <circle cx={x} cy={y} r={r} />
         </clipPath>
       </defs>
-      <circle cx={x} cy={y} r={r + 44} fill="none" stroke="#D5D5D1" strokeOpacity="0.28" strokeWidth="1.5" />
-      <circle cx={x} cy={y} r={r + 110} fill="none" stroke="#8A6A00" strokeOpacity="0.35" strokeWidth="1.2" strokeDasharray="2 10" />
-      <circle cx={x} cy={y} r={r} fill="#D5D5D1" />
+      <circle cx={x} cy={y} r={r + 44} fill="none" stroke="#e7e5ee" strokeOpacity="0.28" strokeWidth="1.5" />
+      <circle cx={x} cy={y} r={r + 110} fill="none" stroke="#7571a4" strokeOpacity="0.35" strokeWidth="1.2" strokeDasharray="2 10" />
+      <circle cx={x} cy={y} r={r} fill="#e7e5ee" />
       <g clipPath="url(#moon-clip)">
         <rect x={x - r} y={y - r} width={r * 2} height={r * 2} fill="url(#moon-dots)" mask="url(#moon-shade)" />
       </g>
@@ -113,7 +113,7 @@ function Windows({ list, scale = 1 }) {
       y={w.y}
       width={5 * scale}
       height={7 * scale}
-      fill={w.warm ? '#D5D5D1' : '#F5B900'}
+      fill={w.warm ? '#e7e5ee' : '#a5a1c5'}
       opacity={w.warm ? 0.5 : 0.7}
       style={i % 5 === 0 ? { animationDelay: `${(i % 7) * -1.3}s` } : undefined}
     />
@@ -123,7 +123,7 @@ function Windows({ list, scale = 1 }) {
 export function SkylineFarLayer({ frame }) {
   return (
     <Layer frame={frame}>
-      <path d={SKY_FAR.d} fill="#2E2E30" stroke="#2E2E30" strokeWidth="2" />
+      <path d={SKY_FAR.d} fill="#343350" stroke="#343350" strokeWidth="2" />
     </Layer>
   );
 }
@@ -131,7 +131,7 @@ export function SkylineFarLayer({ frame }) {
 export function SkylineMidLayer({ frame }) {
   return (
     <Layer frame={frame}>
-      <path d={SKY_MID.d} fill="#202022" stroke="#202022" strokeWidth="2" />
+      <path d={SKY_MID.d} fill="#232338" stroke="#232338" strokeWidth="2" />
       <Windows list={SKY_MID.windows} />
     </Layer>
   );
@@ -142,7 +142,7 @@ export function SkylineMidLayer({ frame }) {
 export function FocusLayer({ frame, intro }) {
   return (
     <Layer frame={frame}>
-      <g stroke="#B6B6B8" strokeWidth="1">
+      <g stroke="#aeabca" strokeWidth="1">
         {VANISH.map((l, i) => (
           <line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} strokeOpacity={l.o} />
         ))}
@@ -155,7 +155,7 @@ export function FocusLayer({ frame, intro }) {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.1, delay: 1.05, ease: EASE }}
       >
-        <g fill="#F7F7F5" className="sc-focus">
+        <g fill="#ffffff" className="sc-focus">
           {FOCUS.map((l, i) => (
             <polygon key={i} points={l.points} opacity={l.o} />
           ))}
@@ -163,7 +163,7 @@ export function FocusLayer({ frame, intro }) {
       </motion.g>
 
       {/* Réticule : il se dessine autour de la lumière une fois qu’elle est allumée. */}
-      <g fill="none" stroke="#F5B900" strokeWidth="1.6">
+      <g fill="none" stroke="#a5a1c5" strokeWidth="1.6">
         <motion.circle
           cx={ORB.x}
           cy={ORB.y}
@@ -189,23 +189,23 @@ export function StageLayer({ frame }) {
   const { x, y } = CHARACTER_AT;
   return (
     <Layer frame={frame} className="sc-stage">
-      {/* Mât radio : seul point qui clignote, en turquoise. */}
+      {/* Mât radio : seul point qui clignote, en or. */}
       <g>
-        <path d={`M1548 ${GROUND} V470`} stroke="#0F0F11" strokeWidth="6" />
-        <path d={`M1522 640 H1574 M1530 560 H1566`} stroke="#0F0F11" strokeWidth="4" />
-        <rect className="sc-beacon" x="1544" y="462" width="8" height="8" fill="#F5B900" />
+        <path d={`M1548 ${GROUND} V470`} stroke="#10101b" strokeWidth="6" />
+        <path d={`M1522 640 H1574 M1530 560 H1566`} stroke="#10101b" strokeWidth="4" />
+        <rect className="sc-beacon" x="1544" y="462" width="8" height="8" fill="#a5a1c5" />
       </g>
 
       {/* Toit : acrotère, tranche éclairée par le haut */}
-      <path d={`M840 ${GROUND} H1700 V1000 H840 Z`} fill="#0F0F11" />
-      <path d={`M840 ${GROUND} H1700`} stroke="#D5D5D1" strokeOpacity="0.4" strokeWidth="2" />
+      <path d={`M840 ${GROUND} H1700 V1000 H840 Z`} fill="#10101b" />
+      <path d={`M840 ${GROUND} H1700`} stroke="#e7e5ee" strokeOpacity="0.4" strokeWidth="2" />
 
       {/* Rambarde : poteaux et lisse haute */}
-      <g stroke="#0F0F11" strokeWidth="5" strokeLinecap="square">
+      <g stroke="#10101b" strokeWidth="5" strokeLinecap="square">
         <path d={`M872 ${GROUND} V772 M938 ${GROUND} V772 M1004 ${GROUND} V772`} />
         <path d="M866 772 H1010 M866 818 H1010" strokeWidth="4" />
       </g>
-      <path d="M866 770 H1010" stroke="#F5B900" strokeOpacity="0.8" strokeWidth="1.5" />
+      <path d="M866 770 H1010" stroke="#a5a1c5" strokeOpacity="0.8" strokeWidth="1.5" />
 
       <g transform={`translate(${x} ${y}) scale(${SCALE})`}>
         <Character orb x="0" y="0" width="600" height="720" viewBox="0 0 600 720" overflow="visible" />
@@ -218,8 +218,8 @@ export function StageLayer({ frame }) {
 export function NearLayer({ frame }) {
   return (
     <Layer frame={frame}>
-      <path d="M-200 900 V792 H80 L112 770 H300 V900 Z" fill="#0a0a0c" />
-      <path d="M180 770 V690 M170 724 H190" stroke="#0a0a0c" strokeWidth="4" />
+      <path d="M-200 900 V792 H80 L112 770 H300 V900 Z" fill="#0d0d15" />
+      <path d="M180 770 V690 M170 724 H190" stroke="#0d0d15" strokeWidth="4" />
     </Layer>
   );
 }
@@ -236,7 +236,7 @@ export function DustLayer({ frame }) {
           y={p.y}
           width={p.s}
           height={p.s}
-          fill={p.tone === 'turq' ? '#F5B900' : '#F7F7F5'}
+          fill={p.tone === 'gold' ? '#a5a1c5' : '#ffffff'}
           style={{
             '--rise': `${p.rise}px`,
             animationDuration: `${p.dur}s`,

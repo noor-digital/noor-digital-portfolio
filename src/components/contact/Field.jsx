@@ -1,4 +1,4 @@
-// Champ de formulaire : étiquette toujours visible (barre oblique turquoise au focus), champ de 52 px,
+// Champ de formulaire : étiquette toujours visible (barre oblique dorée au focus), champ de 52 px,
 // erreur reliée par aria-describedby. `children` : un <input> ou <textarea> déjà configuré via `render`.
 export default function Field({ id, label, error, hint, children }) {
   const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(' ') || undefined;

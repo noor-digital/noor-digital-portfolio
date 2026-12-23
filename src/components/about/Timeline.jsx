@@ -20,7 +20,7 @@ function Step({ item, index, total, progress, children, last }) {
   );
 }
 
-// Parcours : frise verticale (centrée avec alternance sur ordinateur, à gauche sur mobile). Le rayon turquoise se
+// Parcours : frise verticale (centrée avec alternance sur ordinateur, à gauche sur mobile). Le rayon doré se
 // remplit avec le défilement et les nœuds s’allument. Étapes : `journey` uniquement ; `period`, `description` et
 // `skills` n’apparaissent que s’ils sont renseignés (jamais de date inventée). La dernière étape est une invitation.
 export default function Timeline() {
