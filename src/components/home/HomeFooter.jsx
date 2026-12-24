@@ -1,10 +1,13 @@
+import { useEffect, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useReducedMotion } from 'motion/react';
 import { contactPage, home, routes, site } from '../../data/site.js';
 import HomeBrand from './HomeMark.jsx';
 import LiveClock from '../LiveClock.jsx';
-import Reveal from '../Reveal.jsx';
-import { ArrowRight, ArrowUpRight } from '../Icons.jsx';
+import { ArrowUpRight } from '../Icons.jsx';
+import useCopy from '../../hooks/useCopy.js';
+import { services } from '../../data/services.js';
+import { withBase } from '../../lib/projectsUtil.js';
 import { GithubIcon, LinkedinIcon, MailIcon, WhatsappIcon } from './HomeIcons.jsx';
 
 const isUrl = (value) => typeof value === 'string' && /^https?:\/\//i.test(value);
@@ -61,17 +64,24 @@ function footerChannels() {
   return channels;
 }
 
-// Pied de page des pages en direction manga (accueil, à propos, projets, services, contact).
-// Trois zones : identité, navigation, contact et réseaux — puis une dernière ligne
-// (droits, heure de Dakar, retour en haut). Le pied de page historique (Footer.jsx)
-// n’est plus utilisé que par la page « introuvable ».
+// Pied de page : appel à l’action, identité, plan du site, services, contact, puis grande signature lumineuse.
 export default function HomeFooter() {
   const reduce = useReducedMotion();
+  const [copyState, copy] = useCopy();
   const year = new Date().getFullYear();
   const credits = home.credits ?? [];
   const channels = footerChannels();
-  // Même découpage que le titre de l’accueil : « La lumière / qui structure. »
-  const [lineOne, lineTwo] = home.hero.titleLines ?? [site.signature, ''];
+  const ref = useRef(null);
+
+  // Signale que le pied de page est à l’écran, pour masquer les boutons flottants.
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => document.body.toggleAttribute('data-footer', entry.isIntersecting));
+    observer.observe(ref.current);
+    return () => {
+      observer.disconnect();
+      document.body.removeAttribute('data-footer');
+    };
+  }, []);
 
   function backToTop(event) {
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
@@ -79,67 +89,79 @@ export default function HomeFooter() {
     if (event.detail === 0) document.getElementById('main')?.focus({ preventScroll: true });
   }
 
+  const light = (e) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--x', `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty('--y', `${e.clientY - box.top}px`);
+  };
+
   return (
-    <footer className="nh nh-footer">
-      <div className="container">
-        <span className="nh-footer__rule" aria-hidden="true" />
+    <footer className="ftx" ref={ref}>
+      <div className="ftx__in">
+        <div className="ftx__cta">
+          <p>
+            Un projet en tête ? <span>Construisons-le.</span>
+          </p>
+          <NavLink to="/contact" className="ftx__go">
+            Démarrer un projet →
+          </NavLink>
+        </div>
 
-        <div className="nh-footer__grid">
-          {/* A — Identité */}
-          <Reveal className="nh-footer__identity">
+        <div className="ftx__grid">
+          <div className="ftx__brand">
             <HomeBrand />
-            <p className="nh-footer__signature">
-              <span>{lineOne}</span>
-              {lineTwo && <span className="nh-footer__signature-line">{lineTwo}</span>}
+            <p>{site.signature}</p>
+            <p className="ftx__muted">
+              {site.owner}
+              <br />
+              {site.jobTitle} · {site.location}
             </p>
-            <p className="nh-footer__owner">
-              <strong>{site.owner}</strong>
-              <span>
-                {site.jobTitle} · {site.location}
-              </span>
-              <span className="nh-footer__stack">{site.stackLine}</span>
-            </p>
-          </Reveal>
+            {site.availability && (
+              <p className="ftx__live">
+                <i aria-hidden="true" />
+                {site.availability}
+              </p>
+            )}
+          </div>
 
-          {/* B — Navigation */}
-          <Reveal as="nav" className="nh-footer__nav" aria-label="Navigation du pied de page" delay={0.08}>
-            <h2 className="nh-footer__label">Navigation</h2>
+          <nav aria-label="Navigation du pied de page">
+            <h2>Navigation</h2>
             <ul>
               {routes.map((route) => (
                 <li key={route.path}>
-                  <NavLink to={route.path} end={route.path === '/'} className="nh-footer__link">
-                    <span className="nh-footer__idx" aria-hidden="true">
-                      {route.index}
-                    </span>
-                    <span className="nh-footer__txt">{route.label}</span>
-                    <ArrowRight className="nh-footer__arrow" />
+                  <NavLink to={route.path} end={route.path === '/'}>
+                    {route.label}
                   </NavLink>
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </nav>
 
-          {/* C — Contact et réseaux */}
-          <Reveal className="nh-footer__contact" delay={0.16}>
-            <h2 className="nh-footer__label">Contact</h2>
+          <nav aria-label="Services">
+            <h2>Services</h2>
+            <ul>
+              {services.map((service) => (
+                <li key={service.id}>
+                  <NavLink to="/services">{service.short}</NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="ftx__contact">
+            <h2>Contact</h2>
             <ul>
               {channels.map(({ key, label, value, href, Icon, external }) => (
                 <li key={key}>
-                  <a
-                    href={href}
-                    className="nh-footer__channel"
-                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  >
-                    <span className="nh-footer__ico" aria-hidden="true">
-                      <Icon size={22} />
-                    </span>
-                    <span className="nh-footer__ch-text">
-                      <span className="nh-footer__ch-label">{label}</span>
-                      <span className="nh-footer__ch-value">{value}</span>
+                  <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    <Icon size={20} />
+                    <span>
+                      <b>{label}</b>
+                      <small>{value}</small>
                     </span>
                     {external && (
                       <>
-                        <ArrowUpRight className="nh-footer__out" />
+                        <ArrowUpRight />
                         <span className="visually-hidden"> (s’ouvre dans un nouvel onglet)</span>
                       </>
                     )}
@@ -147,24 +169,39 @@ export default function HomeFooter() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+            <div className="ftx__pills">
+              {site.email && (
+                <button type="button" onClick={() => copy(site.email)}>
+                  {copyState === 'copied' ? 'Adresse copiée ✓' : copyState === 'error' ? 'Copie impossible' : 'Copier l’e-mail'}
+                </button>
+              )}
+              {site.cv && (
+                <a href={withBase(site.cv)} download>
+                  Télécharger mon CV ↓
+                </a>
+              )}
+            </div>
+          </div>
         </div>
 
-        <div className="nh-footer__bottom">
-          <p className="nh-footer__copy">© {year} {site.name}. Tous droits réservés.</p>
-          <div className="nh-footer__clock">
+        <p className="ftx__giant" aria-hidden="true" onPointerMove={light}>
+          NOOR DIGITAL
+        </p>
+
+        <div className="ftx__bottom">
+          <p>
+            © {year} {site.name}. Tous droits réservés.
+          </p>
+          <div>
             <LiveClock />
           </div>
-          <button type="button" className="nh-footer__top" onClick={backToTop}>
-            <span>Haut de page</span>
-            <svg className="nh-footer__top-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-              <path d="M8 14V2M3 7l5-5 5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" />
-            </svg>
+          <button type="button" onClick={backToTop}>
+            Haut de page ↑
           </button>
         </div>
 
         {credits.length > 0 && (
-          <p className="nh-footer__credits">
+          <p className="ftx__credits">
             Photographies :{' '}
             {credits.map((credit, i) => (
               <span key={credit.url ?? credit.label}>

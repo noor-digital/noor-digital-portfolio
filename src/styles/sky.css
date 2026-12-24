@@ -1,0 +1,44 @@
+.sky { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: radial-gradient(70% 60% at 85% 12%, #7773a666, transparent 70%), radial-gradient(60% 50% at 0% 90%, #3a3958aa, transparent 70%), #0d0d16; pointer-events: none; }
+.sky > * { position: absolute; margin: 0; }
+.sky__moon { top: calc(var(--header-h) + 1vmin); right: -20vmin; width: 52vmin; aspect-ratio: 1; border-radius: 50%; box-shadow: inset 7vmin -7vmin 0 #f2f0f5, 0 0 90px #b9b6d255; rotate: 8deg; opacity: .75; animation: sky-float 7s ease-in-out infinite alternate; }
+.sky__tone { inset: 0; background: radial-gradient(#b9b6d266 1.5px, transparent 2px) 0 0 / 14px 14px; -webkit-mask-image: linear-gradient(35deg, #000, transparent 42%); mask-image: linear-gradient(35deg, #000, transparent 42%); }
+.sky__word { bottom: 8%; left: 0; white-space: nowrap; font-size: clamp(7rem, 24vh, 17rem); font-weight: 900; font-style: italic; line-height: 1; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px #b9b6d238; animation: sky-run 30s linear infinite; }
+.sky__star { width: 4px; height: 4px; border-radius: 50%; background: #f2f0f5; animation: sky-blink 3s ease-in-out infinite; }
+.sky__streak { left: 100%; width: 28vw; height: 2px; background: linear-gradient(90deg, #f2f0f5, transparent); rotate: -18deg; animation: sky-streak 5s ease-in infinite; }
+.sky__streak:nth-of-type(n) { top: 12%; }
+.sky__streak + .sky__streak { top: 34%; animation-delay: 1.7s; }
+.sky__streak + .sky__streak + .sky__streak { top: 58%; animation-delay: 3.3s; }
+.sky__floor { inset: 72% -60% 0; background: repeating-linear-gradient(90deg, #b9b6d255 0 1px, transparent 1px 70px), repeating-linear-gradient(#b9b6d255 0 1px, transparent 1px 44px); transform: perspective(300px) rotateX(55deg); transform-origin: top; -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); animation: sky-floor 2.5s linear infinite; }
+@keyframes sky-float { to { translate: 0 3vmin; } }
+@keyframes sky-run { to { transform: translateX(-33.4%); } }
+@keyframes sky-blink { 50% { opacity: .15; scale: .5; } }
+@keyframes sky-streak { 0% { translate: 0 0; opacity: 0; } 10% { opacity: 1; } 45%, 100% { translate: -150vw 48vw; opacity: 0; } }
+@keyframes sky-floor { to { background-position: 0 0, 0 44px; } }
+@media (prefers-reduced-motion: reduce) { .sky * { animation: none !important; } .sky__streak { display: none; } }
+
+/* Services : panneaux posés sur le décor. */
+.svx { background: #0d0d16; }
+.svx__stage { border-color: #b9b6d2; box-shadow: 10px 10px 0 #7773a6, 0 0 60px #7773a666; }
+.svx__tabs button { border-color: #b9b6d2; background: #151522e6; }
+.svx__tabs button[aria-pressed='true'] { background: #f2f0f5; box-shadow: 6px 6px 0 #7773a6; }
+
+/* Contact : même décor, titre qui claque, panneaux manga et avions en papier. */
+#ct-hero.cth { background: #0d0d16; }
+#ct-hero .cth__bg .nh-ct-art { opacity: .35; }
+#ct-hero .cth__title { font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.02em; }
+#ct-hero .cth__title > span:first-child { animation: sky-slam .55s .1s cubic-bezier(.2,1.4,.35,1) both; }
+#ct-hero .cth__word { padding-right: .2em; filter: drop-shadow(4px 4px 0 #3a3958); }
+#ct-hero .cth__card { rotate: 1.2deg; box-shadow: 12px 12px 0 #7773a6, 0 0 70px #7773a677; animation: cth-turn 8s linear infinite, sky-drop .6s .2s cubic-bezier(.2,1.3,.4,1) both; transition: rotate .3s; }
+#ct-hero .cth__card:hover, #ct-hero .cth__card:focus-within { rotate: 0deg; }
+#ct-hero .cth__dock li { animation: sky-drop .5s .5s both; }
+#ct-hero .cth__dock li:nth-child(2) { animation-delay: .62s; }
+#ct-hero .cth__dock li:nth-child(3) { animation-delay: .74s; }
+#ct-hero .cth__dock :is(a, button) { border: 3px solid #f2f0f5; border-radius: 6px; background: #151522; box-shadow: 6px 6px 0 #7773a6; }
+#ct-hero .cth__dock :is(a, button):hover { background: #f2f0f5; color: #151522; }
+.plane { position: absolute; z-index: 0; top: 24%; left: -60px; width: 44px; fill: #f2f0f5; pointer-events: none; animation: sky-fly 9s ease-in-out infinite; }
+.plane + .plane { top: 74%; width: 30px; animation-delay: 4.5s; }
+@keyframes sky-fly { 0% { translate: 0 0; rotate: 8deg; } 35% { translate: 38vw -12vh; rotate: -16deg; } 65% { translate: 68vw 3vh; rotate: 16deg; } 100% { translate: 112vw -20vh; rotate: -10deg; } }
+@keyframes sky-slam { from { opacity: 0; scale: 1.5; } }
+@keyframes sky-drop { from { opacity: 0; translate: 0 50px; } }
+@media (prefers-reduced-motion: reduce) { #ct-hero *, .plane { animation: none !important; } .plane { display: none; } }
+@media (max-width: 859px) { .sky__moon { opacity: .35; } }

@@ -29,6 +29,11 @@ import './styles/islamic.css';
 import './styles/premium.css';
 import './styles/contact-hero.css';
 import './styles/home-projects.css';
+import './styles/projects-hero.css';
+import './styles/services-hero.css';
+import './styles/sky.css';
+import './styles/values-hero.css';
+import './styles/footer.css';
 import './styles/home-intro.css';
 
 import App from './App.jsx';

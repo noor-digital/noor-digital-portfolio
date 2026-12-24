@@ -9,7 +9,6 @@ import SkillsGrid from '../components/about/SkillsGrid.jsx';
 import Values from '../components/about/Values.jsx';
 import Principles from '../components/about/Principles.jsx';
 import AboutFloatingCta from '../components/about/AboutFloatingCta.jsx';
-import PageClose from '../components/home/PageClose.jsx';
 import ScrollRail from '../components/home/ScrollRail.jsx';
 
 // À propos : hero → qui je suis (+ fiche) → pourquoi NOOR → parcours → compétences → mes valeurs → ma manière de travailler →
@@ -34,14 +33,7 @@ export default function About() {
       <SkillsGrid />
       <Values />
       <Principles />
-      <PageClose
-        id="about-close"
-        titleLines={closing.titleLines}
-        actions={[
-          { label: closing.primary, to: '/contact' },
-          { label: closing.secondary, to: '/projets', variant: 'ghost' },
-        ]}
-      />
+      <div id="about-close" />
       <AboutFloatingCta />
     </div>
   );

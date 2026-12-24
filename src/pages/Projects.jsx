@@ -13,7 +13,6 @@ import ProjectList from '../components/projects/ProjectList.jsx';
 import ProjectDrawer from '../components/projects/ProjectDrawer.jsx';
 import EmptyState from '../components/projects/EmptyState.jsx';
 import ProjectsFloatingCta from '../components/projects/ProjectsFloatingCta.jsx';
-import PageClose from '../components/home/PageClose.jsx';
 import ScrollRail from '../components/home/ScrollRail.jsx';
 
 const ALL = 'all';
@@ -208,14 +207,7 @@ export default function Projects() {
           </div>
         </section>
 
-        <PageClose
-          id="projects-close"
-          titleLines={closing.titleLines}
-          actions={[
-            { label: closing.primary, to: '/contact' },
-            { label: closing.secondary, href: site.github, external: true, variant: 'ghost' },
-          ]}
-        />
+        <div id="projects-close" />
         <ProjectsFloatingCta />
       </div>
 

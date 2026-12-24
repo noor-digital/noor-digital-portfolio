@@ -5,9 +5,7 @@ import ContactHero from '../components/contact/ContactHero.jsx';
 import FormSection from '../components/contact/FormSection.jsx';
 import WhereWhen from '../components/contact/WhereWhen.jsx';
 import ContactFaq from '../components/contact/ContactFaq.jsx';
-import OtherChannels from '../components/contact/OtherChannels.jsx';
 import ContactFloatingCta from '../components/contact/ContactFloatingCta.jsx';
-import PageClose from '../components/home/PageClose.jsx';
 import ScrollRail from '../components/home/ScrollRail.jsx';
 
 // Contact : hero (actions rapides) → formulaire guidé en 3 étapes + réassurance → où et quand me joindre →
@@ -36,15 +34,7 @@ export default function Contact() {
       <FormSection />
       <WhereWhen />
       <ContactFaq />
-      <OtherChannels />
-      <PageClose
-        id="contact-close"
-        titleLines={closing.titleLines}
-        actions={[
-          { label: closing.primary, to: '/projets' },
-          { label: closing.secondary, to: '/services', variant: 'ghost' },
-        ]}
-      />
+      <div id="contact-close" />
       <ContactFloatingCta onWrite={goToForm} />
     </div>
   );

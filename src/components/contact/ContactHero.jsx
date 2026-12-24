@@ -4,6 +4,7 @@ import { contactPage, site } from '../../data/site.js';
 import useFitScale from '../../hooks/useFitScale.js';
 import useCopy from '../../hooks/useCopy.js';
 import LiveClock from '../LiveClock.jsx';
+import MangaSky from '../MangaSky.jsx';
 import ContactArt from './ContactArt.jsx';
 import HeroComposer from './HeroComposer.jsx';
 import { MailIcon, WhatsappIcon } from '../home/HomeIcons.jsx';
@@ -39,10 +40,18 @@ export default function ContactHero({ onWrite }) {
   return (
     <section id="ct-hero" className="cth" aria-label="Contact" onPointerMove={spot}>
       <div className="cth__bg" aria-hidden="true">
+        <MangaSky word="Contact" />
         <div className="cth__aurora" />
         <div className="cth__spot" />
         <ContactArt mx={still} parallax={false} />
       </div>
+
+      <svg className="plane" viewBox="0 0 48 40" aria-hidden="true">
+        <path d="M0 18 48 0 36 40 22 28 14 36 14 25 38 8 10 22Z" />
+      </svg>
+      <svg className="plane" viewBox="0 0 48 40" aria-hidden="true">
+        <path d="M0 18 48 0 36 40 22 28 14 36 14 25 38 8 10 22Z" />
+      </svg>
 
       <div className="cth__stage" ref={stage}>
         <div className="cth__fit" ref={fit} style={{ transform: `scale(${scale})` }}>

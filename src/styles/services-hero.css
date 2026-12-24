@@ -1,0 +1,45 @@
+.svx { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: clamp(8px, 1.8vh, 18px); height: 100vh; height: 100svh; overflow: hidden; padding: calc(var(--header-h) + 4px) clamp(12px, 3.5vw, 52px) clamp(12px, 2.5vh, 24px); background: linear-gradient(165deg, #151522, #3a3958 65%, #7773a6); color: #f2f0f5; }
+.svx *, .svx *::before { box-sizing: border-box; }
+.svx__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.svx__head p { width: 100%; margin: 0; color: #b9b6d2; font-size: .85rem; font-weight: 700; }
+.svx__head h1 { margin: 0; font-size: clamp(2rem, min(5.4vw, 9vh), 5.4rem); font-weight: 900; font-style: italic; line-height: 1; letter-spacing: -.02em; text-transform: uppercase; animation: svx-slam .5s cubic-bezier(.2,1.4,.35,1) both; }
+.svx__head h1 span { color: #b9b6d2; text-shadow: 4px 4px 0 #151522; }
+.svx .svx__tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.svx__tabs li { margin: 0; min-width: 0; }
+.svx__tabs button { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 100%; min-height: 52px; overflow: hidden; padding: 6px 12px; border: 3px solid #f2f0f5; background: #151522; color: #f2f0f5; font: inherit; font-weight: 800; text-align: left; cursor: pointer; transition: translate .2s, box-shadow .2s, background .2s; }
+.svx__tabs button:hover { translate: 0 -3px; }
+.svx__tabs button[aria-pressed='true'] { background: #f2f0f5; color: #151522; box-shadow: 6px 6px 0 #151522; translate: -2px -3px; }
+.svx__tabs b { font-size: 1.6rem; font-style: italic; color: #7773a6; }
+.svx__tabs i { position: absolute; left: 0; bottom: 0; width: 100%; height: 5px; background: #7773a6; transform-origin: left; animation: svx-fill 6s linear both; }
+.svx__stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); border: 4px solid #f2f0f5; background: #151522; box-shadow: 10px 10px 0 #151522; }
+.svx__art { min-width: 0; min-height: 0; padding: 8px; background: radial-gradient(#b9b6d233 1.2px, transparent 1.6px) 0 0 / 11px 11px, #202033; animation: svx-wipe .55s cubic-bezier(.7,0,.2,1) both; }
+.svx__art svg { display: block; width: 100%; height: 100%; }
+.svx__info { display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 0; padding: clamp(14px, 3vh, 36px); background: #f2f0f5; color: #151522; animation: svx-in .45s .15s both; }
+.svx__info h2 { margin: 0 0 clamp(8px, 1.6vh, 18px); font-size: clamp(1.4rem, min(2.8vw, 5vh), 2.6rem); font-weight: 900; font-style: italic; line-height: 1.05; }
+.svx__who { margin: 0 0 clamp(8px, 1.8vh, 18px); line-height: 1.5; }
+.svx__get { margin: 0 0 6px; font-weight: 800; }
+.svx__info ul { margin: 0; padding: 0; list-style: none; }
+.svx__info li { position: relative; margin: 0 0 6px; padding-left: 28px; line-height: 1.4; }
+.svx__info li::before { content: '✓'; position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 20px; height: 20px; background: #151522; color: #f2f0f5; font-size: .75rem; }
+.svx__actions { display: flex; gap: 14px; }
+@media (max-width: 859px) {
+  .svx__head h1 { font-size: clamp(1.7rem, min(8.4vw, 5.2vh), 3.2rem); }
+  .svx .svx__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .svx__tabs button { min-height: 42px; font-size: .84rem; border-width: 2px; }
+  .svx__tabs b { font-size: 1.2rem; }
+  .svx__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(90px, 1fr) auto; border-width: 3px; box-shadow: 6px 6px 0 #151522; }
+  .svx__info { padding: 10px 12px; font-size: .8rem; }
+  .svx__info h2 { font-size: 1.1rem; margin-bottom: 6px; }
+  .svx__who { margin-bottom: 6px; line-height: 1.4; }
+  .svx__get { margin-bottom: 4px; }
+  .svx__info li { margin-bottom: 4px; }
+  .svx__actions { gap: 8px; }
+  .svx__actions > * { flex: 1 1 0; min-width: 0; justify-content: center; white-space: nowrap; font-size: .8rem; padding-inline: 8px; }
+}
+@media (max-height: 640px) { .svx__head p, .svx__get, .svx__info ul { display: none; } }
+@media (max-height: 520px) and (min-width: 560px) { .svx .svx__tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } .svx__tabs button { min-height: 36px; } .svx__stage { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); } }
+@keyframes svx-fill { from { transform: scaleX(0); } }
+@keyframes svx-slam { from { opacity: 0; scale: 1.3; } }
+@keyframes svx-in { from { opacity: 0; translate: 40px 0; } }
+@keyframes svx-wipe { from { clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); } to { clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%); } }
+@media (prefers-reduced-motion: reduce) { .svx * { animation: none !important; } .svx__tabs i { display: none; } }

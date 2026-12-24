@@ -10,7 +10,6 @@ import WorkTypes from '../components/services/WorkTypes.jsx';
 import Faq from '../components/services/Faq.jsx';
 import Testimonials from '../components/services/Testimonials.jsx';
 import FloatingCta from '../components/services/FloatingCta.jsx';
-import PageClose from '../components/home/PageClose.jsx';
 import ScrollRail from '../components/home/ScrollRail.jsx';
 
 const SERVICE_IDS = services.map((service) => service.id);
@@ -53,7 +52,7 @@ export default function Services() {
       <WorkTypes />
       <Faq />
       <Testimonials />
-      <PageClose id="services-close" titleLines={closing.titleLines} actions={actions} />
+      <div id="services-close" />
       <FloatingCta />
     </div>
   );
